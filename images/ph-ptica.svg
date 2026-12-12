@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#382c1d"/>
+      <stop offset="1" stop-color="#1a1612"/>
+    </linearGradient>
+    <radialGradient id="r" cx="0.78" cy="0.12" r="0.8">
+      <stop offset="0" stop-color="#c6a06a" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#c6a06a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="n">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <rect width="1200" height="900" fill="url(#r)"/>
+  <rect width="1200" height="900" filter="url(#n)" opacity="0.12"/>
+
+  <g fill="none" stroke="#c6a06a" stroke-opacity="0.2" stroke-width="1">
+    <circle cx="1180" cy="60" r="470"/>
+    <circle cx="1180" cy="60" r="360"/>
+  </g>
+
+  <rect x="26" y="26" width="1148" height="848" fill="none"
+        stroke="#c6a06a" stroke-opacity="0.32" stroke-width="1"/>
+
+  <text x="1140" y="770" text-anchor="end" font-family="Georgia, serif"
+        font-size="340" fill="#ece5d9" fill-opacity="0.09">04</text>
+
+  <line x1="70" y1="86" x2="150" y2="86" stroke="#c6a06a" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="70" y="118" font-family="Georgia, serif" font-size="13"
+        letter-spacing="3.6" fill="#ece5d9" fill-opacity="0.4">ФОТО</text>
+
+  <text x="70" y="832" font-family="Georgia, serif" font-size="15"
+        letter-spacing="4.4" fill="#c6a06a" fill-opacity="0.62">ФЕРМЕРСКИЙ РЫНОК.66</text>
+  <text x="1130" y="832" text-anchor="end" font-family="Georgia, serif" font-size="12"
+        letter-spacing="2.2" fill="#ece5d9" fill-opacity="0.28">1200 × 900</text>
+</svg>

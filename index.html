@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фермерский рынок.66 — мясо в Екатеринбурге, розница и опт</title>
+<meta name="description" content="Фермерский рынок.66 — более 30 лет на рынке. Говядина, свинина, баранина, деревенская курица, домашние полуфабрикаты и колбасы. Розничные и оптовые цены. Екатеринбург.">
+<meta name="theme-color" content="#17110e">
+<link rel="canonical" href="./">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Фермерский рынок.66">
+<meta property="og:title" content="Фермерский рынок.66 — мясо в Екатеринбурге">
+<meta property="og:description" content="Более 30 лет на рынке. Розница и опт: говядина, свинина, баранина, птица, полуфабрикаты, колбасы. Екатеринбург.">
+<meta property="og:image" content="images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#products">Перейти к продукции</a>
+
+<div class="demo-bar" id="demoBar" hidden>
+  Демо-режим: телефон, ссылки и цены — заглушки. Заполните <b>data.js</b> и поставьте <code>demoMode: false</code>.
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header__inner">
+    <a class="logo" href="#top" aria-label="Фермерский рынок.66 — наверх">
+      <span class="logo__mark">66</span>
+      <span class="logo__text">Фермерский<br>рынок</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="#products">Продукция</a>
+      <a href="#opt">Опт</a>
+      <a href="#about">О нас</a>
+      <a href="#how">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" id="headerPhone" href="tel:+79120000000">+7 (912) 000-00-00</a>
+      <button class="btn btn--brass btn--sm" data-order="retail">Заказать</button>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__ghost" aria-hidden="true">66</div>
+    <div class="wrap hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow">Екатеринбург · розница и опт</p>
+        <h1 class="hero__title">Мясо, за которым возвращаются <em>тридцать&nbsp;лет</em></h1>
+        <p class="hero__lead">
+          Говядина, свинина, баранина, деревенская птица, домашние полуфабрикаты
+          и колбасы. Розница — для дома, опт — для кафе, столовых и магазинов.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--brass" href="#products">Смотреть продукцию</a>
+          <a class="btn btn--ghost" href="#opt">Оптовые цены</a>
+        </div>
+      </div>
+
+      <ul class="stats">
+        <li><b>30+</b><span>лет на рынке</span></li>
+        <li><b id="statProducts">6</b><span>видов продукции</span></li>
+        <li><b>2</b><span>прайса: розница и опт</span></li>
+        <li><b>66</b><span>регион · Екатеринбург</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= ПРОДУКЦИЯ ================= -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Продукция</p>
+          <h2 class="section__title">Что есть сегодня</h2>
+        </div>
+        <div class="switch" role="group" aria-label="Показать цены">
+          <button type="button" class="switch__btn is-active" data-mode="retail" aria-pressed="true">Розница</button>
+          <button type="button" class="switch__btn" data-mode="opt" aria-pressed="false">Опт</button>
+        </div>
+      </div>
+
+      <p class="section__sub" id="priceHint">Розничные цены за 1 кг. Оптовая цена — при заказе от 10 кг по позиции.</p>
+
+      <div class="grid grid--products" id="productGrid"></div>
+
+      <noscript>
+        <p class="noscript">Для показа продукции включите JavaScript. Или позвоните нам — подскажем наличие и цены по телефону.</p>
+      </noscript>
+
+      <p class="catalog-note">
+        Ассортимент и цены обновляются: наличие конкретного веса уточняйте
+        в <a href="#contacts">мессенджере или по телефону</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ОПТ ================= -->
+  <section class="section section--dark" id="opt">
+    <div class="wrap">
+      <div class="opt__head">
+        <div>
+          <p class="eyebrow">Опт</p>
+          <h2 class="section__title section__title--light">Оптовые поставки — от 10 кг</h2>
+        </div>
+        <p class="opt__lead">
+          Второй прайс — для кафе, столовых, магазинов и переработки.
+          Цена ниже розничной, условия — без мелкого шрифта.
+        </p>
+      </div>
+
+      <ul class="benefits">
+        <li class="benefit">
+          <span class="benefit__num">01</span>
+          <h3>Два прайса на сайте</h3>
+          <p>Переключите «Розница / Опт» в каталоге — увидите обе цены по каждой позиции.</p>
+        </li>
+        <li class="benefit">
+          <span class="benefit__num">02</span>
+          <h3>От 10 кг по позиции</h3>
+          <p>Оптовая цена начинается с 10 кг одной позиции. Объём больше — обсуждаем отдельно.</p>
+        </li>
+        <li class="benefit">
+          <span class="benefit__num">03</span>
+          <h3>Постоянный ассортимент</h3>
+          <p>Шесть позиций, которые есть всегда: мясо, птица, полуфабрикаты, колбасы.</p>
+        </li>
+        <li class="benefit">
+          <span class="benefit__num">04</span>
+          <h3>Работаем с бизнесом</h3>
+          <p>Кафе, столовые, магазины, переработка. Разговор — с владельцем, без менеджеров-посредников.</p>
+        </li>
+      </ul>
+
+      <div class="opt__actions">
+        <button class="btn btn--brass" data-order="opt">Запросить оптовый прайс</button>
+        <span class="opt__hint">Ответим в мессенджере в рабочее время</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= О НАС ================= -->
+  <section class="section section--paper" id="about">
+    <div class="wrap about">
+      <div class="about__text">
+        <p class="eyebrow eyebrow--dark">О нас</p>
+        <h2 class="section__title">Тридцать лет за прилавком</h2>
+        <p>
+          «Фермерский рынок.66» — это мясо, которое мы отбираем сами. Больше тридцати лет
+          мы работаем на рынке Екатеринбурга и знаем, у кого брать, как разделывать
+          и каким должно быть мясо, чтобы за ним возвращались.
+        </p>
+        <p>
+          Розница — для дома: небольшие партии, нарезка, подскажем, что взять
+          для бульона, а что — для запекания. Опт — для бизнеса: кафе, столовые,
+          магазины и переработка.
+        </p>
+        <p class="about__quiet">
+          Мы не обещаем «самое дешёвое мясо». Обещаем то, что проверили сами.
+        </p>
+      </div>
+
+      <aside class="about__card" aria-label="Тридцать лет на рынке">
+        <span class="about__big">30<sup>+</sup></span>
+        <span class="about__cardlabel">лет на рынке<br>Екатеринбурга</span>
+        <span class="about__rule"></span>
+        <span class="about__small">Розница · Опт<br>Город Екатеринбург</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= КАК ЗАКАЗАТЬ ================= -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Как заказать</p>
+      <h2 class="section__title">Три шага</h2>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3>Выберите продукцию и цену</h3>
+          <p>Переключите режим «Розница / Опт» в каталоге и нажмите «Заказать» на нужной позиции.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3>Напишите или позвоните</h3>
+          <p>Пришлём заказ в мессенджер одним сообщением — уточним наличие, вес и итоговую сумму.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3>Заберите заказ</h3>
+          <p>Заберёте сами или согласуем доставку по Екатеринбургу — как вам удобнее.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= КОНТАКТЫ ================= -->
+  <section class="section section--deep" id="contacts">
+    <div class="wrap">
+      <div class="contacts__head">
+        <div>
+          <p class="eyebrow">Контакты</p>
+          <h2 class="section__title section__title--light">Напишите нам</h2>
+        </div>
+        <p class="contacts__lead">
+          Быстрее всего — в мессенджере: там же пришлём фото и наличие.
+          Если удобнее голосом — звоните.
+        </p>
+      </div>
+
+      <div class="contacts__grid">
+        <a class="contact contact--phone" id="contactPhone" href="tel:+79120000000">
+          <span class="contact__label">Телефон</span>
+          <span class="contact__value">+7 (912) 000-00-00</span>
+          <span class="contact__hint">Звонки · WhatsApp</span>
+        </a>
+
+        <a class="contact" id="contactTg" href="https://t.me/username" target="_blank" rel="noopener">
+          <span class="contact__label">Telegram</span>
+          <span class="contact__value">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.9l-4.4-1.4c-1-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.2Z"/></svg>
+            <span id="contactTgName">@username</span>
+          </span>
+          <span class="contact__hint">Сообщения и заказы</span>
+        </a>
+
+        <a class="contact" id="contactMax" href="https://max.ru/username" target="_blank" rel="noopener">
+          <span class="contact__label">MAX</span>
+          <span class="contact__value">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4Z"/><circle cx="8.6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15.4" cy="12" r="1.2" fill="currentColor"/></svg>
+            <span id="contactMaxName">MAX</span>
+          </span>
+          <span class="contact__hint">Мессенджер MAX</span>
+        </a>
+
+        <div class="contact contact--plain">
+          <span class="contact__label">Город и время</span>
+          <span class="contact__value" id="contactCity">Екатеринбург</span>
+          <span class="contact__hint" id="contactHours">Ежедневно, 9:00–20:00</span>
+        </div>
+      </div>
+
+      <p class="contacts__note" id="contactAddress">
+        Екатеринбург · точный адрес уточняйте — как откроем магазин, укажем здесь.
+      </p>
+
+      <div class="contacts__actions">
+        <a class="btn btn--brass" id="btnTg" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn--ghost" id="btnMax" href="https://max.ru/username" target="_blank" rel="noopener">Написать в MAX</a>
+        <button class="btn btn--ghost" data-order="retail">Оставить заказ</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="logo__mark logo__mark--sm">66</span>
+      <span>Фермерский рынок.66<br><small>Мясо с фермы · Екатеринбург</small></span>
+    </div>
+    <nav class="footer__nav" aria-label="Меню в подвале">
+      <a href="#products">Продукция</a>
+      <a href="#opt">Опт</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <p class="footer__legal">
+      © <span id="year">2026</span> Фермерский рынок.66 · Не является публичной офертой.
+      Цены и наличие уточняйте у продавца.
+    </p>
+  </div>
+</footer>
+
+<!-- ================= ЗАКАЗ ================= -->
+<dialog class="order" id="orderDialog" aria-labelledby="orderTitle">
+  <form method="dialog" class="order__close-form">
+    <button class="order__close" value="close" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </form>
+
+  <div class="order__body">
+    <p class="eyebrow eyebrow--dark">Заказ</p>
+    <h2 class="order__title" id="orderTitle">Соберём заказ</h2>
+    <p class="order__sub">Заполните — и мы подготовим текст, который останется отправить в мессенджер.</p>
+
+    <div class="order__form" id="orderForm">
+      <label class="field">
+        <span>Что нужно</span>
+        <select id="fProduct"></select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Количество, кг/шт</span>
+          <input id="fQty" type="number" inputmode="decimal" min="0.5" step="0.5" value="1" placeholder="1">
+        </label>
+        <label class="field">
+          <span>Цена</span>
+          <select id="fMode">
+            <option value="retail">Розница</option>
+            <option value="opt">Опт</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Имя</span>
+          <input id="fName" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+        </label>
+        <label class="field">
+          <span>Телефон</span>
+          <input id="fPhone" type="tel" autocomplete="tel" placeholder="+7 ...">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Комментарий</span>
+        <textarea id="fComment" rows="2" placeholder="Например: нужна нарезка, заберу в субботу"></textarea>
+      </label>
+
+      <p class="order__total" id="fTotal" aria-live="polite"></p>
+
+      <button type="button" class="btn btn--ink btn--wide" id="btnCompose">Составить заказ</button>
+      <p class="order__small">Ничего не отправляется автоматически: вы сами увидите текст и решите, куда его отправить.</p>
+    </div>
+
+    <div class="order__result" id="orderResult" hidden>
+      <label class="field">
+        <span>Готовый текст заказа</span>
+        <textarea id="fMessage" rows="6" readonly></textarea>
+      </label>
+      <div class="order__result-actions">
+        <button type="button" class="btn btn--ink" id="btnCopy">Скопировать</button>
+        <a class="btn btn--brass" id="btnSendTg" href="#" target="_blank" rel="noopener">Открыть Telegram</a>
+        <a class="btn btn--ghost" id="btnSendMax" href="#" target="_blank" rel="noopener">Открыть MAX</a>
+        <button type="button" class="btn btn--ghost" id="btnBack">Изменить</button>
+      </div>
+      <p class="order__small" id="copyStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Фермерский рынок.66",
+  "description": "Мясная продукция: говядина, свинина, баранина, птица, домашние полуфабрикаты и колбасы. Розница и опт. Более 30 лет на рынке.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Екатеринбург", "addressCountry": "RU" },
+  "areaServed": "Екатеринбург",
+  "telephone": "+79120000000",
+  "priceRange": "₽₽",
+  "currenciesAccepted": "RUB",
+  "sameAs": ["https://t.me/username", "https://max.ru/username"]
+}
+</script>
+
+<script src="data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
