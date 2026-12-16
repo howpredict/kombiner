@@ -20,7 +20,7 @@ window.SITE = {
     "telegram": "https://t.me/username",
     "telegramName": "@username",
     "avito": "https://www.avito.ru/",
-  "avitoName": "Профиль на Авито",
+  "avitoName": "Мы на Авито",
     "whatsapp": "",
     "email": "",
     "hours": "Ежедневно, 9:00–20:00",

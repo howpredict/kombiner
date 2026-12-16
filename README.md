@@ -50,7 +50,7 @@ contacts: {
   telegram: 'https://t.me/username',
   telegramName: '@username',
   avito: 'https://www.avito.ru/',
-  avitoName: 'Профиль на Авито',
+  avitoName: 'Мы на Авито',
   whatsapp: '',                    // пусто = кнопка не появится
   email: '',
   hours: 'Ежедневно, 9:00–20:00',

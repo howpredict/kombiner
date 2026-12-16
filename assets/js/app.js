@@ -63,7 +63,7 @@
         var el = $(sel); if (el) el.setAttribute('href', C.avito);
       });
       var n2 = $('#contactAvitoName');
-      if (n2) n2.textContent = C.avitoName || 'Профиль на Авито';
+      if (n2) n2.textContent = C.avitoName || 'Мы на Авито';
     }
 
     if (C.hours) { var h = $('#contactHours'); if (h) h.textContent = C.hours; }
