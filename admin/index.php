@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+@ini_set('display_errors', '0');
+error_reporting(E_ALL);
+
 /* ==========================================================================
    Фермерский рынок.66 — страница управления сайтом (PHP-версия)
    --------------------------------------------------------------------------
@@ -18,20 +21,31 @@ $ROOT       = __DIR__;                 // папка админки
 $DATA_FILE  = $SITE . '/data.js';
 $CONFIG     = $ROOT . '/admin-config.php';
 $IMG_DIR    = $SITE . '/images';
+$THROTTLE   = $ROOT . '/.login-attempts.json';
 
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    @ini_set('session.use_strict_mode', '1');
+    @ini_set('session.cookie_httponly', '1');
     session_set_cookie_params([
         'httponly' => true,
-        'samesite' => 'Lax',
+        'samesite' => 'Strict',
         'secure'   => $isHttps,
         'path'     => '/',
     ]);
     session_name('fr66admin');
     session_start();
 }
+
+// сессия живёт 4 часа бездействия
+$SESSION_IDLE = 4 * 3600;
+if (!empty($_SESSION['fr66_admin']) && isset($_SESSION['fr66_seen'])
+    && (time() - (int) $_SESSION['fr66_seen'] > $SESSION_IDLE)) {
+    unset($_SESSION['fr66_admin'], $_SESSION['fr66_seen']);
+}
+if (!empty($_SESSION['fr66_admin'])) { $_SESSION['fr66_seen'] = time(); }
 
 $action = $_GET['action'] ?? '';
 if (!is_string($action)) { $action = ''; }
@@ -48,6 +62,7 @@ function json_out(array $data, int $code = 200): never
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: no-store');
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -57,6 +72,54 @@ function read_json_body(): array
     $raw = file_get_contents('php://input');
     $data = json_decode((string) $raw, true);
     return is_array($data) ? $data : [];
+}
+
+function client_key(): string
+{
+    return hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+}
+
+function throttle_data(string $file): array
+{
+    $raw = @file_get_contents($file);
+    $data = $raw ? json_decode((string) $raw, true) : [];
+    return is_array($data) ? $data : [];
+}
+
+/** Возвращает число минут блокировки или null, если можно пробовать. */
+function throttle_check(string $file): ?int
+{
+    $data = throttle_data($file);
+    $entry = $data[client_key()] ?? null;
+    if (is_array($entry) && !empty($entry['until']) && (int) $entry['until'] > time()) {
+        return (int) ceil(((int) $entry['until'] - time()) / 60);
+    }
+    return null;
+}
+
+function throttle_fail(string $file): void
+{
+    $key = client_key();
+    $data = throttle_data($file);
+    $now = time();
+    $entry = is_array($data[$key] ?? null) ? $data[$key] : ['fails' => 0, 'first' => $now, 'until' => 0];
+    if (($now - (int) ($entry['first'] ?? $now)) > 900) {
+        $entry = ['fails' => 0, 'first' => $now, 'until' => 0];
+    }
+    $entry['fails'] = (int) ($entry['fails'] ?? 0) + 1;
+    if ($entry['fails'] >= 5) { $entry['until'] = $now + 900; }
+    $data[$key] = $entry;
+    foreach ($data as $k => $v) {
+        if (is_array($v) && !empty($v['until']) && (int) $v['until'] < $now - 3600) { unset($data[$k]); }
+    }
+    @file_put_contents($file, json_encode($data), LOCK_EX);
+}
+
+function throttle_clear(string $file): void
+{
+    $data = throttle_data($file);
+    unset($data[client_key()]);
+    @file_put_contents($file, json_encode($data), LOCK_EX);
 }
 
 function s($v): string
@@ -123,7 +186,13 @@ function clean_data(array $in): ?array
     $contactsIn = is_array($in['contacts'] ?? null) ? $in['contacts'] : [];
     $out['contacts'] = [];
     foreach (['phone', 'phoneHref', 'telegram', 'telegramName', 'avito', 'avitoName', 'whatsapp', 'email', 'hours', 'addressNote'] as $k) {
-        $out['contacts'][$k] = s($contactsIn[$k] ?? '');
+        $v = s($contactsIn[$k] ?? '');
+        if (in_array($k, ['telegram', 'avito', 'whatsapp'], true)) {
+            $v = preg_match('~^https?://~i', $v) ? $v : '';
+        }
+        if ($k === 'phoneHref') { $v = (string) preg_replace('/[^+\d]/', '', $v); }
+        if ($k === 'email' && $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) { $v = ''; }
+        $out['contacts'][$k] = $v;
     }
 
     $whIn = is_array($in['wholesale'] ?? null) ? $in['wholesale'] : [];
@@ -178,7 +247,7 @@ if ($action !== '') {
         if ($hasConfig) { json_out(['ok' => false, 'error' => 'Пароль уже задан'], 403); }
         $in = read_json_body();
         $pw = (string) ($in['password'] ?? '');
-        if (strlen($pw) < 6) { json_out(['ok' => false, 'error' => 'Пароль слишком короткий (минимум 6 знаков)'], 400); }
+        if (strlen($pw) < 8) { json_out(['ok' => false, 'error' => 'Пароль слишком короткий (минимум 8 знаков)'], 400); }
         $hash = password_hash($pw, PASSWORD_DEFAULT);
         $php = "<?php\nreturn ['hash' => " . var_export($hash, true) . "];\n";
         if (@file_put_contents($CONFIG, $php, LOCK_EX) === false) {
@@ -186,11 +255,16 @@ if ($action !== '') {
         }
         session_regenerate_id(true);
         $_SESSION['fr66_admin'] = true;
+        $_SESSION['fr66_seen'] = time();
         json_out(['ok' => true]);
     }
 
     if ($action === 'login') {
         if (!$hasConfig) { json_out(['ok' => false, 'error' => 'Сначала задайте пароль'], 400); }
+        $wait = throttle_check($THROTTLE);
+        if ($wait !== null) {
+            json_out(['ok' => false, 'error' => 'Слишком много попыток входа. Попробуйте через ' . $wait . ' мин.'], 429);
+        }
         $in = read_json_body();
         $pw = (string) ($in['password'] ?? '');
         $cfg = include $CONFIG;
@@ -198,8 +272,11 @@ if ($action !== '') {
         if ($hash !== '' && password_verify($pw, $hash)) {
             session_regenerate_id(true);
             $_SESSION['fr66_admin'] = true;
+            $_SESSION['fr66_seen'] = time();
+            throttle_clear($THROTTLE);
             json_out(['ok' => true]);
         }
+        throttle_fail($THROTTLE);
         usleep(400000);
         json_out(['ok' => false, 'error' => 'Неверный пароль'], 401);
     }
@@ -216,6 +293,9 @@ if ($action !== '') {
 
     if ($action === 'save' || $action === 'upload') {
         if (!$authed) { json_out(['ok' => false, 'error' => 'Нужно войти'], 401); }
+        if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 8 * 1024 * 1024) {
+            json_out(['ok' => false, 'error' => 'Слишком большой запрос'], 413);
+        }
         $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
         if (!is_string($token) || !hash_equals($csrf, $token)) {
             json_out(['ok' => false, 'error' => 'Сессия устарела — обновите страницу'], 403);
@@ -293,6 +373,9 @@ header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store, max-age=0');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
 ?>
 <!doctype html>
 <html lang="ru">
@@ -401,7 +484,7 @@ header('X-Robots-Tag: noindex, nofollow');
   <div class="auth">
     <h1>Первый запуск</h1>
     <p>Задайте пароль для входа на страницу управления. Он сохранится на сервере, и больше этот шаг не появится. Пароль знаете только вы — запомните его.</p>
-    <label class="field"><span>Пароль (минимум 6 знаков)</span><input id="pw1" type="password" autocomplete="new-password"></label>
+    <label class="field"><span>Пароль (минимум 8 знаков)</span><input id="pw1" type="password" autocomplete="new-password"></label>
     <label class="field"><span>Повторите пароль</span><input id="pw2" type="password" autocomplete="new-password"></label>
     <button class="btn" type="button" id="btnSetup">Задать пароль</button>
     <p class="auth__err" id="err"></p>
@@ -414,7 +497,7 @@ header('X-Robots-Tag: noindex, nofollow');
   btn.addEventListener('click', function(){
     var a = document.getElementById('pw1').value, b = document.getElementById('pw2').value;
     err.textContent = '';
-    if (a.length < 6) { err.textContent = 'Пароль слишком короткий — минимум 6 знаков.'; return; }
+    if (a.length < 8) { err.textContent = 'Пароль слишком короткий — минимум 8 знаков.'; return; }
     if (a !== b) { err.textContent = 'Пароли не совпадают.'; return; }
     btn.disabled = true;
     fetch('index.php?action=setup', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: a }) })

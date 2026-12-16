@@ -1,6 +1,6 @@
 # Фермерский рынок.66 — статический сайт
 AddDefaultCharset UTF-8
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/json
@@ -25,3 +25,14 @@ DirectoryIndex index.html
     Header set Pragma "no-cache"
   </IfModule>
 </FilesMatch>
+
+# Заголовки безопасности и политика содержимого
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # HSTS включается, только когда сайт реально работает по HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
