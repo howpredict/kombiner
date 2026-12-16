@@ -15,12 +15,12 @@ window.SITE = {
     "since": "более 30 лет на рынке"
   },
   "contacts": {
-    "phone": "+7 (912) 000-00-00",
-    "phoneHref": "+79120000000",
-    "telegram": "https://t.me/username",
-    "telegramName": "@username",
-    "avito": "https://www.avito.ru/",
-  "avitoName": "Мы на Авито",
+    "phone": "+7 (912) 234-88-84",
+    "phoneHref": "+79122348884",
+    "telegram": "",
+    "telegramName": "Telegram",
+    "avito": "",
+  "avitoName": "Авито",
     "whatsapp": "",
     "email": "",
     "hours": "Ежедневно, 9:00–20:00",

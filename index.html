@@ -44,7 +44,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="header__phone" id="headerPhone" href="tel:+79120000000">+7 (912) 000-00-00</a>
+      <a class="header__phone" id="headerPhone" href="tel:+79122348884">+7 (912) 234-88-84</a>
       <a class="btn btn--brass btn--sm" href="#contacts">Заказать</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -220,32 +220,38 @@
           <h2 class="section__title section__title--light">Напишите нам</h2>
         </div>
         <p class="contacts__lead">
-          Быстрее всего — в мессенджере: там же пришлём фото и наличие.
-          Если удобнее голосом — звоните.
+          Позвоните — подскажем наличие, вес и итоговую сумму.
+          Заявки принимаем в Telegram и на Авито.
         </p>
       </div>
 
       <div class="contacts__grid">
-        <a class="contact contact--phone" id="contactPhone" href="tel:+79120000000">
+        <a class="contact contact--phone" id="contactPhone" href="tel:+79122348884">
           <span class="contact__label">Телефон</span>
-          <span class="contact__value">+7 (912) 000-00-00</span>
-          <span class="contact__hint">Звонки · WhatsApp</span>
+          <span class="contact__value">+7 (912) 234-88-84</span>
+          <span class="contact__hint">Звонки и сообщения</span>
         </a>
 
-        <a class="contact" id="contactTg" href="https://t.me/username" target="_blank" rel="noopener">
+        <div class="contact" id="contactRequests">
+          <span class="contact__label">Заявки</span>
+          <span class="contact__value">Telegram · Авито</span>
+          <span class="contact__hint">Ждём ваши заявки</span>
+        </div>
+
+        <a class="contact" id="contactTg" href="https://t.me/" target="_blank" rel="noopener" hidden>
           <span class="contact__label">Telegram</span>
           <span class="contact__value">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 12.9l-4.4-1.4c-1-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.2Z"/></svg>
-            <span id="contactTgName">@username</span>
+            <span id="contactTgName">Telegram</span>
           </span>
           <span class="contact__hint">Сообщения и заказы</span>
         </a>
 
-        <a class="contact" id="contactAvito" href="https://www.avito.ru/" target="_blank" rel="noopener">
+        <a class="contact" id="contactAvito" href="https://www.avito.ru/" target="_blank" rel="noopener" hidden>
           <span class="contact__label">Авито</span>
           <span class="contact__value">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="2.6" fill="currentColor"/><circle cx="15" cy="9" r="2.6" fill="currentColor"/><circle cx="9" cy="15" r="2.6" fill="currentColor"/><circle cx="15" cy="15" r="2.6" fill="currentColor"/></svg>
-            <span id="contactAvitoName">Мы на Авито</span>
+            <span id="contactAvitoName">Авито</span>
           </span>
           <span class="contact__hint">Наши объявления и отзывы</span>
         </a>
@@ -262,8 +268,9 @@
       </p>
 
       <div class="contacts__actions">
-        <a class="btn btn--brass" id="btnTg" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn btn--ghost" id="btnAvito" href="https://www.avito.ru/" target="_blank" rel="noopener">Написать на Авито</a>
+        <a class="btn btn--brass" id="btnCall" href="tel:+79122348884">Позвонить</a>
+        <a class="btn btn--ghost" id="btnTg" href="https://t.me/" target="_blank" rel="noopener" hidden>Написать в Telegram</a>
+        <a class="btn btn--ghost" id="btnAvito" href="https://www.avito.ru/" target="_blank" rel="noopener" hidden>Написать на Авито</a>
       </div>
     </div>
   </section>
@@ -298,10 +305,10 @@
   "description": "Мясная продукция: говядина, свинина, баранина, птица, домашние полуфабрикаты и колбасы. Розница и опт. Более 30 лет на рынке.",
   "address": { "@type": "PostalAddress", "addressLocality": "Екатеринбург", "addressCountry": "RU" },
   "areaServed": "Екатеринбург",
-  "telephone": "+79120000000",
+  "telephone": "+79122348884",
   "priceRange": "₽₽",
   "currenciesAccepted": "RUB",
-  "sameAs": ["https://t.me/username", "https://www.avito.ru/"]
+  "sameAs": []
 }
 </script>
 

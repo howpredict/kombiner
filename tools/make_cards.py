@@ -40,9 +40,7 @@ BRASS = (198, 160, 106, 255)
 MUTED = (150, 142, 130, 255)
 
 # --- контакты: заменить на настоящие -------------------------------------
-PHONE = "+7 (912) 000-00-00"
-TELEGRAM = "@username"
-AVITO_NAME = "avito.ru/username"
+PHONE = "+7 (912) 234-88-84"
 CITY = "ЕКАТЕРИНБУРГ"
 HOURS = "ежедневно, 9:00–20:00"
 SITE = "fermerskiy-rynok66.ru"
@@ -145,11 +143,9 @@ def back():
     track(d, (x, 95), "ТЕЛЕФОН", f_label, BRASS, 4.4)
     txt(d, (x - 2, 118), PHONE, f_phone, BONE)
 
-    track(d, (x, 240), "TELEGRAM", f_label, BRASS, 4.4)
-    txt(d, (x - 2, 262), TELEGRAM, f_val, BONE)
-
-    track(d, (x, 340), "АВИТО", f_label, BRASS, 4.4)
-    txt(d, (x - 2, 362), AVITO_NAME, f_val, BONE)
+    track(d, (x, 240), "ЗАЯВКИ", f_label, BRASS, 4.4)
+    txt(d, (x - 2, 264), "Ждём ваши заявки", font(GEORGIA, 26), BONE)
+    txt(d, (x - 2, 306), "в Telegram и на Авито", f_txt, MUTED)
 
     txt(d, (x - 2, 500), SITE, font(GEORGIA, 20), BRASS)
 

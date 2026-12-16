@@ -408,7 +408,7 @@ sup{font-size:.45em;vertical-align:super;line-height:0}
 }
 .contacts__lead{font-size:clamp(15px,1.45vw,17px);line-height:1.66;color:var(--bone-55);max-width:40ch}
 
-.contacts__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px)}
+.contacts__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(10px,1.4vw,16px)}
 .contact{
   display:flex;flex-direction:column;gap:9px;
   padding:clamp(20px,2.2vw,26px);

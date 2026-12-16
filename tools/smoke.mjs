@@ -37,6 +37,12 @@ const TEST = `(async () => {
   out.avitoHref = q('#contactAvito') ? q('#contactAvito').getAttribute('href') : null;
   out.avitoName = q('#contactAvitoName') ? q('#contactAvitoName').textContent : null;
   out.hasMax = !!q('#contactMax');
+  out.phoneHref = q('#contactPhone') ? q('#contactPhone').getAttribute('href') : null;
+  out.phoneText = q('#contactPhone .contact__value') ? q('#contactPhone .contact__value').textContent : null;
+  out.requestsVisible = q('#contactRequests') ? !q('#contactRequests').hidden : null;
+  out.tgHidden = q('#contactTg') ? q('#contactTg').hidden : null;
+  out.avitoHidden = q('#contactAvito') ? q('#contactAvito').hidden : null;
+  out.btnCall = q('#btnCall') ? q('#btnCall').getAttribute('href') : null;
   out.sameAs = (() => {
     try { return JSON.parse(q('script[type="application/ld+json"]').textContent).sameAs || []; }
     catch (e) { return 'ERR'; }

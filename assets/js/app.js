@@ -48,23 +48,33 @@
         var cp = $('.contact__value', phoneCard);
         if (cp) cp.textContent = C.phone;
       }
+      var callBtn = $('#btnCall');
+      if (callBtn) callBtn.setAttribute('href', tel);
     }
 
-    if (C.telegram) {
-      ['#contactTg', '#btnTg'].forEach(function (sel) {
-        var el = $(sel); if (el) el.setAttribute('href', C.telegram);
-      });
-      var n = $('#contactTgName');
-      if (n) n.textContent = C.telegramName || 'Telegram';
-    }
+    var hasTg = !!C.telegram;
+    var hasAvito = !!C.avito;
 
-    if (C.avito) {
-      ['#contactAvito', '#btnAvito'].forEach(function (sel) {
-        var el = $(sel); if (el) el.setAttribute('href', C.avito);
-      });
-      var n2 = $('#contactAvitoName');
-      if (n2) n2.textContent = C.avitoName || 'Мы на Авито';
-    }
+    ['#contactTg', '#btnTg'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.hidden = !hasTg;
+      if (hasTg) el.setAttribute('href', C.telegram);
+    });
+    var n = $('#contactTgName');
+    if (n) n.textContent = C.telegramName || 'Telegram';
+
+    ['#contactAvito', '#btnAvito'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.hidden = !hasAvito;
+      if (hasAvito) el.setAttribute('href', C.avito);
+    });
+    var n2 = $('#contactAvitoName');
+    if (n2) n2.textContent = C.avitoName || 'Авито';
+
+    var req = $('#contactRequests');
+    if (req) req.hidden = hasTg || hasAvito;
 
     if (C.hours) { var h = $('#contactHours'); if (h) h.textContent = C.hours; }
     if (C.city)  { var ct = $('#contactCity'); if (ct) ct.textContent = C.city; }
