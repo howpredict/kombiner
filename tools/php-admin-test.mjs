@@ -70,6 +70,9 @@ async function main() {
   out.afterSetup = await waitFor("!!document.getElementById('btnSave')");
   out.editorOpened = await evalJs("!!document.getElementById('btnSave')");
   out.cards = await evalJs("document.querySelectorAll('#products .card').length");
+  out.idReadonly = await evalJs("!!document.querySelector('#products input[readonly]')");
+  out.unitSelects = await evalJs("document.querySelectorAll('#products select').length");
+  out.avitoField = await evalJs("!!document.getElementById('c_avito')");
 
   // 2. правим цену и телефон
   out.before = await evalJs("document.querySelectorAll('#products input[type=number]')[0].value");
@@ -83,7 +86,7 @@ async function main() {
   await waitFor("/Сохранено|Ошибка/.test(document.getElementById('status').textContent)", 15000);
   out.saveStatus = await evalJs("document.getElementById('status').textContent");
 
-  // 3. загрузка фото (генерируем JPEG на canvas)
+  // 3. загрузка фото через интерфейс: подсовываем файл в input и жмём «Сохранить»
   out.upload = await evalJs(`(async () => {
     const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
     const x = c.getContext('2d');
@@ -91,14 +94,22 @@ async function main() {
     g.addColorStop(0, '#5a2a1c'); g.addColorStop(1, '#1a1210');
     x.fillStyle = g; x.fillRect(0, 0, 1200, 900);
     x.fillStyle = '#c6a06a'; x.font = '120px Georgia'; x.fillText('ТЕСТ', 520, 480);
-    const dataUrl = c.toDataURL('image/jpeg', 0.85);
-    const r = await fetch('admin.php?action=upload', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.__CSRF__ },
-      body: JSON.stringify({ id: 'govyadina', image: dataUrl })
-    });
-    return r.json();
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+    const file = new File([blob], 'photo.jpg', { type: 'image/jpeg' });
+    const input = document.querySelector('#products .card input[type=file]');
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 1200));
+    document.getElementById('btnSave').click();
+    return { fileSet: true };
   })()`);
+  await waitFor("/Сохранено|Ошибка/.test(document.getElementById('status').textContent)", 15000);
+  out.statusAfterPhoto = await evalJs("document.getElementById('status').textContent");
+  out.thumbVersioned = await evalJs(
+    "!!(document.querySelector('#products .card .thumb') || {}).src && document.querySelector('#products .card .thumb').src.indexOf('?v=') > -1"
+  );
 
   // 4. добавляем карточку и сохраняем
   await evalJs("document.getElementById('btnAdd').click()");

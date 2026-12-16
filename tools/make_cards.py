@@ -42,7 +42,7 @@ MUTED = (150, 142, 130, 255)
 # --- контакты: заменить на настоящие -------------------------------------
 PHONE = "+7 (912) 000-00-00"
 TELEGRAM = "@username"
-MAX_NAME = "max.ru/username"
+AVITO_NAME = "avito.ru/username"
 CITY = "ЕКАТЕРИНБУРГ"
 HOURS = "ежедневно, 9:00–20:00"
 SITE = "fermerskiy-rynok66.ru"
@@ -148,8 +148,8 @@ def back():
     track(d, (x, 240), "TELEGRAM", f_label, BRASS, 4.4)
     txt(d, (x - 2, 262), TELEGRAM, f_val, BONE)
 
-    track(d, (x, 340), "MAX", f_label, BRASS, 4.4)
-    txt(d, (x - 2, 362), MAX_NAME, f_val, BONE)
+    track(d, (x, 340), "АВИТО", f_label, BRASS, 4.4)
+    txt(d, (x - 2, 362), AVITO_NAME, f_val, BONE)
 
     txt(d, (x - 2, 500), SITE, font(GEORGIA, 20), BRASS)
 

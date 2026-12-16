@@ -111,8 +111,8 @@
       <label class="field"><span>Телефон (для звонка, только цифры и +)</span><input id="c_phoneHref" type="tel"></label>
       <label class="field"><span>Telegram — ссылка</span><input id="c_telegram" type="text"></label>
       <label class="field"><span>Telegram — как показывать</span><input id="c_telegramName" type="text"></label>
-      <label class="field"><span>MAX — ссылка</span><input id="c_max" type="text"></label>
-      <label class="field"><span>MAX — как показывать</span><input id="c_maxName" type="text"></label>
+      <label class="field"><span>Авито — ссылка</span><input id="c_avito" type="text"></label>
+      <label class="field"><span>Авито — как показывать</span><input id="c_avitoName" type="text"></label>
       <label class="field"><span>Часы работы</span><input id="c_hours" type="text"></label>
       <label class="field"><span>Строка про адрес</span><input id="c_addressNote" type="text"></label>
       <label class="field"><span>WhatsApp (можно пусто)</span><input id="c_whatsapp" type="text"></label>
@@ -161,7 +161,7 @@
 (function () {
   'use strict';
   var S = window.SITE || {};
-  var CONTACT_KEYS = ['phone','phoneHref','telegram','telegramName','max','maxName','hours','addressNote','whatsapp','email'];
+  var CONTACT_KEYS = ['phone','phoneHref','telegram','telegramName','avito','avitoName','hours','addressNote','whatsapp','email'];
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function el(id) { return document.getElementById(id); }
@@ -244,7 +244,7 @@
       grid.className = 'grid';
 
       grid.appendChild(field('Название', textInput(p.name, function (v) { p.name = v; title.textContent = (idx + 1) + '. ' + (v || 'Товар'); })));
-      grid.appendChild(field('Код товара (id, латиницей)', textInput(p.id, function (v) { p.id = v; }, 'text')));
+      grid.appendChild(field('Код товара (не меняется)', Object.assign(textInput(p.id, null, 'text'), { readOnly: true })));
       grid.appendChild(field('Короткая строка', textInput(p.short, function (v) { p.short = v; })));
       grid.appendChild(field('Единица (кг / шт)', textInput(p.unit, function (v) { p.unit = v; })));
 

@@ -121,7 +121,7 @@ function clean_data(array $in): ?array
 
     $contactsIn = is_array($in['contacts'] ?? null) ? $in['contacts'] : [];
     $out['contacts'] = [];
-    foreach (['phone', 'phoneHref', 'telegram', 'telegramName', 'max', 'maxName', 'whatsapp', 'email', 'hours', 'addressNote'] as $k) {
+    foreach (['phone', 'phoneHref', 'telegram', 'telegramName', 'avito', 'avitoName', 'whatsapp', 'email', 'hours', 'addressNote'] as $k) {
         $out['contacts'][$k] = s($contactsIn[$k] ?? '');
     }
 
@@ -152,6 +152,7 @@ function clean_data(array $in): ?array
             'badge'     => s($p['badge'] ?? ''),
             'available' => array_key_exists('available', $p) ? (bool) $p['available'] : true,
         ];
+        if (!empty($p['v'])) { $products[count($products) - 1]['v'] = (int) $p['v']; }
     }
     if (!$products) { $products[] = ['id' => 'tovar-1', 'name' => 'Товар', 'short' => '', 'desc' => '', 'unit' => 'кг', 'retail' => null, 'opt' => null, 'badge' => '', 'available' => true]; }
 
@@ -280,7 +281,7 @@ if (!$hasConfig) {
         $data = [
             'demoMode' => true,
             'brand' => ['name' => 'Фермерский рынок.66', 'mark' => '66', 'tagline' => '', 'city' => 'Екатеринбург', 'since' => ''],
-            'contacts' => ['phone' => '', 'phoneHref' => '', 'telegram' => '', 'telegramName' => '', 'max' => '', 'maxName' => '', 'whatsapp' => '', 'email' => '', 'hours' => '', 'addressNote' => ''],
+            'contacts' => ['phone' => '', 'phoneHref' => '', 'telegram' => '', 'telegramName' => '', 'avito' => '', 'avitoName' => '', 'whatsapp' => '', 'email' => '', 'hours' => '', 'addressNote' => ''],
             'wholesale' => ['minWeight' => 10, 'note' => ''],
             'products' => [],
         ];
@@ -470,8 +471,8 @@ header('X-Frame-Options: SAMEORIGIN');
       <label class="field"><span>Телефон (для звонка, только цифры и +)</span><input id="c_phoneHref" type="tel"></label>
       <label class="field"><span>Telegram — ссылка</span><input id="c_telegram" type="text"></label>
       <label class="field"><span>Telegram — как показывать</span><input id="c_telegramName" type="text"></label>
-      <label class="field"><span>MAX — ссылка</span><input id="c_max" type="text"></label>
-      <label class="field"><span>MAX — как показывать</span><input id="c_maxName" type="text"></label>
+      <label class="field"><span>Авито — ссылка</span><input id="c_avito" type="text"></label>
+      <label class="field"><span>Авито — как показывать</span><input id="c_avitoName" type="text"></label>
       <label class="field"><span>Часы работы</span><input id="c_hours" type="text"></label>
       <label class="field"><span>Строка про адрес</span><input id="c_addressNote" type="text"></label>
       <label class="field"><span>WhatsApp (можно пусто)</span><input id="c_whatsapp" type="text"></label>
@@ -521,7 +522,7 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
   'use strict';
   var CSRF = window.__CSRF__;
   var S = window.__SITE__ || {};
-  var CONTACT_KEYS = ['phone','phoneHref','telegram','telegramName','max','maxName','whatsapp','email','hours','addressNote'];
+  var CONTACT_KEYS = ['phone','phoneHref','telegram','telegramName','avito','avitoName','whatsapp','email','hours','addressNote'];
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function el(id) { return document.getElementById(id); }
@@ -577,23 +578,38 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
     l.appendChild(input);
     return l;
   }
-  function textInput(value, onInput, type) {
+  function textInput(value, onInput, type, readOnly) {
     var i = document.createElement('input');
     i.type = type || 'text';
     i.value = value == null ? '' : value;
-    i.addEventListener('input', function () { onInput(i.value); });
+    if (readOnly) { i.readOnly = true; i.tabIndex = -1; i.title = 'Код товара менять нельзя — по нему сайт ищет фото'; }
+    else i.addEventListener('input', function () { onInput(i.value); });
     return i;
   }
 
-  function applyThumb(img, id, bust) {
+  function unitSelect(p) {
+    var s = document.createElement('select');
+    var units = ['кг', 'шт'];
+    if (p.unit && units.indexOf(p.unit) === -1) units.push(p.unit);
+    units.forEach(function (u) {
+      var o = document.createElement('option');
+      o.value = u; o.textContent = u;
+      if (u === (p.unit || 'кг')) o.selected = true;
+      s.appendChild(o);
+    });
+    s.addEventListener('change', function () { p.unit = s.value; setDirty(true); });
+    return s;
+  }
+
+  function applyThumb(img, p) {
     img.onerror = function () {
       img.onerror = function () {
         img.onerror = null;
         img.src = 'images/ph-default.svg';
       };
-      img.src = 'images/ph-' + id + '.svg';
+      img.src = 'images/ph-' + p.id + '.svg';
     };
-    img.src = 'images/' + encodeURIComponent(id) + '.jpg' + (bust ? '?t=' + Date.now() : '');
+    img.src = 'images/' + encodeURIComponent(p.id) + '.jpg' + (p.v ? '?v=' + p.v : '?t=' + Date.now());
   }
 
   function handleFile(p, file, img) {
@@ -613,6 +629,7 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
         var dw = im.width * scale, dh = im.height * scale;
         ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
         var url = c.toDataURL('image/jpeg', 0.85);
+        p.v = Date.now();
         pending[p.id] = url;
         img.onerror = null;
         img.src = url;
@@ -659,9 +676,8 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
       var img = document.createElement('img');
       img.className = 'thumb';
       img.alt = '';
-      var idAtRender = p.id;
-      thumbs[idAtRender] = img;
-      applyThumb(img, idAtRender, false);
+      thumbs[p.id] = img;
+      applyThumb(img, p);
       media.appendChild(img);
 
       var side = document.createElement('div');
@@ -707,9 +723,9 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
       grid.className = 'grid';
 
       grid.appendChild(field('Название', textInput(p.name, function (v) { p.name = v; title.textContent = (idx + 1) + '. ' + (v || 'Товар'); setDirty(true); })));
-      grid.appendChild(field('Код товара (id, латиницей)', textInput(p.id, function (v) { p.id = v; setDirty(true); })));
+      grid.appendChild(field('Код товара (не меняется)', textInput(p.id, null, 'text', true)));
       grid.appendChild(field('Короткая строка', textInput(p.short, function (v) { p.short = v; setDirty(true); })));
-      grid.appendChild(field('Единица (кг / шт)', textInput(p.unit, function (v) { p.unit = v; setDirty(true); })));
+      grid.appendChild(field('Единица', unitSelect(p)));
 
       var desc = document.createElement('textarea');
       desc.value = p.desc || '';
@@ -784,12 +800,8 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
         return uploadNext(ids, 0, 0);
       })
       .then(function (count) {
-        var updatedIds = Object.keys(pending);
         pending = {};
         setDirty(false);
-        updatedIds.forEach(function (id) {
-          if (thumbs[id]) applyThumb(thumbs[id], id, true);
-        });
         status('Сохранено' + (count ? ' · обновлено фото: ' + count : '') + ' · ' + new Date().toLocaleTimeString('ru-RU'));
         renderProducts();
       })

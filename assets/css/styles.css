@@ -277,7 +277,7 @@ sup{font-size:.45em;vertical-align:super;line-height:0}
   .card:hover{border-color:var(--brass-dim);transform:translateY(-3px);background:#1d1915}
 }
 
-.card__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1b1613;cursor:pointer}
+.card__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1b1613}
 .card__img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
 @media (hover:hover){.card:hover .card__img{transform:scale(1.04)}}
 
@@ -451,54 +451,6 @@ a.contact:hover{border-color:var(--brass-dim);background:rgba(198,160,106,.05)}
   border-top:1px solid var(--line-soft);padding-top:20px;
 }
 
-/* ---------- диалог заказа ---------- */
-
-.order{
-  width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 36px);
-  padding:0;border:0;border-radius:var(--radius);
-  background:var(--paper);color:var(--ink);
-  box-shadow:0 50px 100px -40px rgba(0,0,0,.8);
-  overflow:auto;
-}
-.order::backdrop{background:rgba(8,6,5,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.order[open]{animation:orderIn .26s cubic-bezier(.2,.7,.3,1)}
-@keyframes orderIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-.order__close-form{position:sticky;top:0;display:flex;justify-content:flex-end;margin-bottom:-46px;z-index:3;padding:9px}
-.order__close{
-  width:38px;height:38px;display:grid;place-items:center;
-  background:rgba(234,226,212,.92);border:1px solid rgba(26,22,20,.18);
-  border-radius:50%;cursor:pointer;color:var(--ink);transition:background .2s;
-}
-.order__close:hover{background:#fff}
-
-.order__body{padding:28px clamp(18px,4vw,36px) clamp(24px,3vw,32px)}
-.order__title{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3.4vw,32px);line-height:1.1}
-.order__sub{font-size:13px;color:rgba(26,22,20,.6);margin-top:10px;max-width:44ch}
-
-.order__form{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field > span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(26,22,20,.55)}
-.field input,.field select,.field textarea{
-  width:100%;padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);
-  background:#fffdf8;border:1px solid rgba(26,22,20,.2);border-radius:2px;
-  transition:border-color .2s,box-shadow .2s;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(198,160,106,.2);
-}
-.field textarea{resize:vertical;min-height:58px}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-.order__total{font-size:12.5px;color:#5c4a2e;letter-spacing:.02em;min-height:20px;font-weight:600}
-.order__small{font-size:11px;line-height:1.55;color:rgba(26,22,20,.5);margin-top:2px}
-.order__result{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.order__result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.order__result-actions .btn{padding:11px 16px;font-size:10px}
-.order__result-actions .btn--ghost{--btn-fg:var(--ink);--btn-bd:rgba(26,22,20,.25)}
-.order__result-actions .btn--ghost:hover{--btn-fg:var(--ink);--btn-bd:var(--ink)}
-#fMessage{font-family:var(--sans);font-size:13.5px;line-height:1.55;background:#fffdf8}
-
 /* ---------- появление при скролле ---------- */
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
@@ -559,15 +511,9 @@ a.contact:hover{border-color:var(--brass-dim);background:rgba(198,160,106,.05)}
   .benefits{grid-template-columns:1fr}
   .contacts__grid{grid-template-columns:1fr}
   .card__foot{flex-wrap:wrap}
-  .field-row{grid-template-columns:1fr}
-  .order__body{padding:18px 16px 24px}
-  .order__sub{display:none}
-  .order__form{gap:12px;margin-top:18px}
-  .order__close{width:34px;height:34px}
   .footer{padding-bottom:calc(clamp(34px,4vw,48px) + 64px)}
   .demo-bar{text-align:left;font-size:11.5px}
   .opt__actions .btn{width:100%}
 }
 
 body.nav-open{overflow:hidden}
-body.no-scroll{overflow:hidden}

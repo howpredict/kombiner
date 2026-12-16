@@ -58,12 +58,12 @@
       if (n) n.textContent = C.telegramName || 'Telegram';
     }
 
-    if (C.max) {
-      ['#contactMax', '#btnMax'].forEach(function (sel) {
-        var el = $(sel); if (el) el.setAttribute('href', C.max);
+    if (C.avito) {
+      ['#contactAvito', '#btnAvito'].forEach(function (sel) {
+        var el = $(sel); if (el) el.setAttribute('href', C.avito);
       });
-      var n2 = $('#contactMaxName');
-      if (n2) n2.textContent = C.maxName || 'MAX';
+      var n2 = $('#contactAvitoName');
+      if (n2) n2.textContent = C.avitoName || 'Профиль на Авито';
     }
 
     if (C.hours) { var h = $('#contactHours'); if (h) h.textContent = C.hours; }
@@ -112,6 +112,7 @@
 
   function cardHTML(p) {
     var photo = p.photo || p.id;
+    var ver = p.v ? '?v=' + encodeURIComponent(p.v) : '';
     var badge = p.badge
       ? '<span class="card__badge' + (p.badge === 'Новинка' ? ' card__badge--new' : '') + '">' + esc(p.badge) + '</span>'
       : '';
@@ -119,8 +120,8 @@
 
     return '' +
       '<article class="card reveal' + (off ? ' is-unavailable' : '') + '" data-id="' + esc(p.id) + '">' +
-        '<div class="card__media" data-open>' + badge +
-          '<img class="card__img" src="images/' + esc(photo) + '.jpg" alt="' + esc(p.name) + '"' +
+        '<div class="card__media">' + badge +
+          '<img class="card__img" src="images/' + esc(photo) + '.jpg' + ver + '" alt="' + esc(p.name) + '"' +
           ' loading="lazy" decoding="async" width="1200" height="900"' +
           ' onerror="this.onerror=function(){this.onerror=null;this.src=\'images/ph-default.svg\'};this.src=\'images/ph-' + esc(photo) + '.svg\'">' +
         '</div>' +
@@ -133,7 +134,7 @@
               '<div class="card__price"><span class="js-main">—</span><small></small></div>' +
               '<div class="card__alt js-alt"></div>' +
             '</div>' +
-            '<button class="card__cta" type="button" data-open>' + (off ? 'Уточнить' : 'Заказать') + '</button>' +
+            '<a class="card__cta" href="#contacts">' + (off ? 'Уточнить' : 'Заказать') + '</a>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -204,210 +205,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /*  4. Диалог заказа                                                   */
-  /* ------------------------------------------------------------------ */
-
-  var dialog   = $('#orderDialog');
-  var selProd  = $('#fProduct');
-  var selMode  = $('#fMode');
-  var inQty    = $('#fQty');
-  var inName   = $('#fName');
-  var inPhone  = $('#fPhone');
-  var inCom    = $('#fComment');
-  var totalEl  = $('#fTotal');
-  var formWrap = $('#orderForm');
-  var resWrap  = $('#orderResult');
-  var msg      = $('#fMessage');
-  var statusEl = $('#copyStatus');
-
-  function fillProductSelect() {
-    if (!selProd) return;
-    var opts = PRODUCTS.map(function (p) {
-      return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
-    }).join('');
-    opts += '<option value="__all">Весь ассортимент — нужен прайс</option>';
-    selProd.innerHTML = opts;
-  }
-
-  function currentProduct() {
-    var id = selProd.value;
-    if (id === '__all') return null;
-    return PRODUCTS.filter(function (p) { return p.id === id; })[0] || null;
-  }
-
-  function updateTotal() {
-    if (!totalEl) return;
-    var p = currentProduct();
-    var qty = parseFloat(String(inQty.value).replace(',', '.'));
-    if (!p) { totalEl.textContent = 'Запрос оптового прайса по всему ассортименту.'; return; }
-    if (!qty || qty <= 0) { totalEl.textContent = ''; return; }
-
-    var price = selMode.value === 'opt' ? p.opt : p.retail;
-    if (price == null) { totalEl.textContent = 'Цена по запросу.'; return; }
-
-    var sum = fmt(Math.round(price * qty));
-    totalEl.textContent = 'Ориентировочно: ' + sum + ' ₽ · ' + fmt(qty) + ' ' + (p.unit || 'кг') +
-      ' × ' + fmt(price) + ' ₽' +
-      (selMode.value === 'opt' && qty < MIN_W ? '  (опт — от ' + MIN_W + ' ' + (p.unit || 'кг') + ')' : '');
-  }
-
-  function openOrder(opts) {
-    opts = opts || {};
-    if (!dialog) return;
-
-    if (opts.mode) { mode = opts.mode; paintPrices(); }
-    selMode.value = opts.mode || mode;
-
-    if (opts.productId && PRODUCTS.some(function (p) { return p.id === opts.productId; })) {
-      selProd.value = opts.productId;
-    } else if (opts.wholesale || (opts.mode === 'opt' && !opts.productId)) {
-      selProd.value = '__all';
-    } else if (PRODUCTS.length) {
-      selProd.value = PRODUCTS[0].id;
-    }
-
-    var p = currentProduct();
-    var isOpt = selMode.value === 'opt';
-    inQty.value = p ? (isOpt ? MIN_W : 1) : '';
-
-    formWrap.hidden = false;
-    resWrap.hidden = true;
-    if (statusEl) statusEl.textContent = '';
-    updateTotal();
-
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-    document.body.classList.add('no-scroll');
-  }
-
-  function closeOrder() {
-    if (!dialog) return;
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-    document.body.classList.remove('no-scroll');
-  }
-
-  function composeMessage() {
-    var p = currentProduct();
-    var qty = parseFloat(String(inQty.value).replace(',', '.'));
-    var isOpt = selMode.value === 'opt';
-    var lines = ['Заказ с сайта «' + (S.brand && S.brand.name ? S.brand.name : 'Фермерский рынок.66') + '»', ''];
-
-    if (!p) {
-      lines.push('Нужен оптовый прайс на весь ассортимент.');
-    } else {
-      var price = isOpt ? p.opt : p.retail;
-      var line = '• ' + p.name;
-      if (qty) line += ' — ' + fmt(qty) + ' ' + (p.unit || 'кг');
-      if (price != null) {
-        line += ' × ' + fmt(price) + ' ₽ (' + (isOpt ? 'опт' : 'розница') + ')';
-        if (qty) line += ' = ' + fmt(Math.round(price * qty)) + ' ₽';
-      } else {
-        line += ' — цену уточните';
-      }
-      lines.push(line);
-    }
-
-    var name = inName.value.trim();
-    var phone = inPhone.value.trim();
-    var comment = inCom.value.trim();
-    if (name)    lines.push('', 'Имя: ' + name);
-    if (phone)   lines.push('Телефон: ' + phone);
-    if (comment) lines.push('Комментарий: ' + comment);
-    if (isOpt)   lines.push('', 'Интересует опт (от ' + MIN_W + ' кг по позиции).');
-
-    return lines.join('\n');
-  }
-
-  function showResult() {
-    msg.value = composeMessage();
-    formWrap.hidden = true;
-    resWrap.hidden = false;
-    var titleEl = $('#orderTitle');
-    var subEl = $('.order__sub');
-    if (titleEl) titleEl.textContent = 'Заказ готов';
-    if (subEl) subEl.textContent = 'Скопируйте текст и отправьте в удобный мессенджер — остальное подтвердим сами.';
-    if (statusEl) statusEl.textContent = '';
-    if ($('#btnSendTg')) $('#btnSendTg').setAttribute('href', C.telegram || '#');
-    if ($('#btnSendMax')) $('#btnSendMax').setAttribute('href', C.max || '#');
-    msg.focus();
-    msg.setSelectionRange(0, 0);
-  }
-
-  function copyText() {
-    var text = msg.value;
-    var done = function () {
-      if (statusEl) statusEl.textContent = 'Текст скопирован. Вставьте его в чат — и мы подтвердим заказ.';
-    };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
-    } else {
-      fallbackCopy(text, done);
-    }
-  }
-
-  function fallbackCopy(text, done) {
-    msg.removeAttribute('readonly');
-    msg.focus();
-    msg.select();
-    try { document.execCommand('copy'); done(); }
-    catch (e) { if (statusEl) statusEl.textContent = 'Выделите текст и скопируйте вручную (Ctrl+C).'; }
-    msg.setAttribute('readonly', 'readonly');
-  }
-
-  function initOrder() {
-    if (!dialog) return;
-    fillProductSelect();
-
-    document.addEventListener('click', function (e) {
-      var opener = e.target.closest('[data-order]');
-      if (opener) {
-        e.preventDefault();
-        var kind = opener.getAttribute('data-order');
-        openOrder({ mode: kind === 'opt' ? 'opt' : 'retail', wholesale: kind === 'opt' });
-        return;
-      }
-      var cardOpener = e.target.closest('[data-open]');
-      if (cardOpener) {
-        var card = cardOpener.closest('.card');
-        if (card) openOrder({ productId: card.dataset.id, mode: mode });
-      }
-    });
-
-    [selProd, selMode, inQty].forEach(function (el) {
-      if (el) el.addEventListener('input', updateTotal);
-      if (el) el.addEventListener('change', updateTotal);
-    });
-
-    $('#btnCompose').addEventListener('click', showResult);
-    $('#btnBack').addEventListener('click', function () {
-      resWrap.hidden = true;
-      formWrap.hidden = false;
-      var titleEl = $('#orderTitle');
-      var subEl = $('.order__sub');
-      if (titleEl) titleEl.textContent = 'Соберём заказ';
-      if (subEl) subEl.textContent = 'Заполните — и мы подготовим текст, который останется отправить в мессенджер.';
-      updateTotal();
-    });
-    $('#btnCopy').addEventListener('click', copyText);
-
-    ['#btnSendTg', '#btnSendMax'].forEach(function (sel) {
-      var el = $(sel);
-      if (!el) return;
-      el.addEventListener('click', function () { copyText(); });
-    });
-
-    dialog.addEventListener('close', function () {
-      document.body.classList.remove('no-scroll');
-    });
-    dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) closeOrder();
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /*  5. Шапка, меню, появление блоков                                   */
+  /*  4. Шапка, меню, появление блоков                                   */
   /* ------------------------------------------------------------------ */
 
   function initHeader() {
@@ -458,7 +256,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /*  6. Микроразметка для поисковиков                                   */
+  /*  5. Микроразметка для поисковиков                                   */
   /* ------------------------------------------------------------------ */
 
   function applyStructuredData() {
@@ -479,7 +277,7 @@
       currenciesAccepted: 'RUB'
     };
     if (C.phoneHref) data.telephone = C.phoneHref;
-    var same = [C.telegram, C.max].filter(Boolean);
+    var same = [C.telegram, C.avito].filter(Boolean);
     if (same.length) data.sameAs = same;
 
     var offers = PRODUCTS.filter(function (p) { return p.retail != null; }).map(function (p) {
@@ -506,7 +304,6 @@
     renderProducts();
     paintPrices();
     initSwitch();
-    initOrder();
     initHeader();
     initReveal();
     applyStructuredData();

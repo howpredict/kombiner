@@ -1,6 +1,7 @@
 /**
  * Смоук-тест сайта через CDP: проверяет каталог, переключатель цен,
- * форму заказа и мобильное меню. Браузер должен быть запущен
+ * ссылки на контакты (Авито), отсутствие модалки и мобильное меню.
+ * Браузер должен быть запущен
  * с --remote-debugging-port=9333.
  *
  *   node tools/smoke.mjs <url> <width>
@@ -29,30 +30,17 @@ const TEST = `(async () => {
   out.pricesOpt = prices();
   out.switchActive = q('.switch__btn.is-active').dataset.mode;
 
-  // форма заказа
-  q('.site-header [data-order]').click();
-  await sleep(200);
-  const dlg = q('#orderDialog');
-  out.dialogOpen = dlg.open;
-  out.options = all('#fProduct option').length;
-  out.totalText = q('#fTotal').textContent;
-  q('#fName').value = 'Тест';
-  q('#fQty').value = '3';
-  q('#fQty').dispatchEvent(new Event('input', { bubbles: true }));
-  await sleep(50);
-  out.totalAfterQty = q('#fTotal').textContent;
-  q('#btnCompose').click();
-  await sleep(120);
-  out.resultVisible = !q('#orderResult').hidden;
-  out.formHidden = q('#orderForm').hidden;
-  out.message = q('#fMessage').value;
-  out.titleChanged = q('#orderTitle').textContent;
-  q('#btnBack').click();
-  await sleep(60);
-  out.backWorks = !q('#orderForm').hidden && q('#orderResult').hidden;
-  dlg.close();
-  await sleep(80);
-  out.closedOk = !dlg.open;
+  // модалки заказа больше нет — кнопки ведут к контактам
+  out.dialogGone = !q('dialog');
+  out.headerCta = q('.site-header .btn') ? q('.site-header .btn').getAttribute('href') : null;
+  out.cardCta = q('.card__cta') ? q('.card__cta').getAttribute('href') : null;
+  out.avitoHref = q('#contactAvito') ? q('#contactAvito').getAttribute('href') : null;
+  out.avitoName = q('#contactAvitoName') ? q('#contactAvitoName').textContent : null;
+  out.hasMax = !!q('#contactMax');
+  out.sameAs = (() => {
+    try { return JSON.parse(q('script[type="application/ld+json"]').textContent).sameAs || []; }
+    catch (e) { return 'ERR'; }
+  })();
 
   // мобильное меню
   const burger = q('#burger');

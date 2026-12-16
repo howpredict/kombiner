@@ -45,7 +45,7 @@
 
     <div class="header__actions">
       <a class="header__phone" id="headerPhone" href="tel:+79120000000">+7 (912) 000-00-00</a>
-      <button class="btn btn--brass btn--sm" data-order="retail">Заказать</button>
+      <a class="btn btn--brass btn--sm" href="#contacts">Заказать</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -149,7 +149,7 @@
       </ul>
 
       <div class="opt__actions">
-        <button class="btn btn--brass" data-order="opt">Запросить оптовый прайс</button>
+        <a class="btn btn--brass" href="#contacts">Запросить оптовый прайс</a>
         <span class="opt__hint">Ответим в мессенджере в рабочее время</span>
       </div>
     </div>
@@ -195,12 +195,12 @@
         <li class="step">
           <span class="step__num">01</span>
           <h3>Выберите продукцию и цену</h3>
-          <p>Переключите режим «Розница / Опт» в каталоге и нажмите «Заказать» на нужной позиции.</p>
+          <p>Переключите режим «Розница / Опт» в каталоге — увидите обе цены по каждой позиции.</p>
         </li>
         <li class="step">
           <span class="step__num">02</span>
           <h3>Напишите или позвоните</h3>
-          <p>Пришлём заказ в мессенджер одним сообщением — уточним наличие, вес и итоговую сумму.</p>
+          <p>Telegram, Авито или телефон — уточним наличие, вес и итоговую сумму.</p>
         </li>
         <li class="step">
           <span class="step__num">03</span>
@@ -241,13 +241,13 @@
           <span class="contact__hint">Сообщения и заказы</span>
         </a>
 
-        <a class="contact" id="contactMax" href="https://max.ru/username" target="_blank" rel="noopener">
-          <span class="contact__label">MAX</span>
+        <a class="contact" id="contactAvito" href="https://www.avito.ru/" target="_blank" rel="noopener">
+          <span class="contact__label">Авито</span>
           <span class="contact__value">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4Z"/><circle cx="8.6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15.4" cy="12" r="1.2" fill="currentColor"/></svg>
-            <span id="contactMaxName">MAX</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="2.6" fill="currentColor"/><circle cx="15" cy="9" r="2.6" fill="currentColor"/><circle cx="9" cy="15" r="2.6" fill="currentColor"/><circle cx="15" cy="15" r="2.6" fill="currentColor"/></svg>
+            <span id="contactAvitoName">Профиль на Авито</span>
           </span>
-          <span class="contact__hint">Мессенджер MAX</span>
+          <span class="contact__hint">Наши объявления и отзывы</span>
         </a>
 
         <div class="contact contact--plain">
@@ -263,8 +263,7 @@
 
       <div class="contacts__actions">
         <a class="btn btn--brass" id="btnTg" href="https://t.me/username" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn btn--ghost" id="btnMax" href="https://max.ru/username" target="_blank" rel="noopener">Написать в MAX</a>
-        <button class="btn btn--ghost" data-order="retail">Оставить заказ</button>
+        <a class="btn btn--ghost" id="btnAvito" href="https://www.avito.ru/" target="_blank" rel="noopener">Написать на Авито</a>
       </div>
     </div>
   </section>
@@ -290,76 +289,6 @@
   </div>
 </footer>
 
-<!-- ================= ЗАКАЗ ================= -->
-<dialog class="order" id="orderDialog" aria-labelledby="orderTitle">
-  <form method="dialog" class="order__close-form">
-    <button class="order__close" value="close" aria-label="Закрыть">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </form>
-
-  <div class="order__body">
-    <p class="eyebrow eyebrow--dark">Заказ</p>
-    <h2 class="order__title" id="orderTitle">Соберём заказ</h2>
-    <p class="order__sub">Заполните — и мы подготовим текст, который останется отправить в мессенджер.</p>
-
-    <div class="order__form" id="orderForm">
-      <label class="field">
-        <span>Что нужно</span>
-        <select id="fProduct"></select>
-      </label>
-
-      <div class="field-row">
-        <label class="field">
-          <span>Количество, кг/шт</span>
-          <input id="fQty" type="number" inputmode="decimal" min="0.5" step="0.5" value="1" placeholder="1">
-        </label>
-        <label class="field">
-          <span>Цена</span>
-          <select id="fMode">
-            <option value="retail">Розница</option>
-            <option value="opt">Опт</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="field-row">
-        <label class="field">
-          <span>Имя</span>
-          <input id="fName" type="text" autocomplete="name" placeholder="Как к вам обращаться">
-        </label>
-        <label class="field">
-          <span>Телефон</span>
-          <input id="fPhone" type="tel" autocomplete="tel" placeholder="+7 ...">
-        </label>
-      </div>
-
-      <label class="field">
-        <span>Комментарий</span>
-        <textarea id="fComment" rows="2" placeholder="Например: нужна нарезка, заберу в субботу"></textarea>
-      </label>
-
-      <p class="order__total" id="fTotal" aria-live="polite"></p>
-
-      <button type="button" class="btn btn--ink btn--wide" id="btnCompose">Составить заказ</button>
-      <p class="order__small">Ничего не отправляется автоматически: вы сами увидите текст и решите, куда его отправить.</p>
-    </div>
-
-    <div class="order__result" id="orderResult" hidden>
-      <label class="field">
-        <span>Готовый текст заказа</span>
-        <textarea id="fMessage" rows="6" readonly></textarea>
-      </label>
-      <div class="order__result-actions">
-        <button type="button" class="btn btn--ink" id="btnCopy">Скопировать</button>
-        <a class="btn btn--brass" id="btnSendTg" href="#" target="_blank" rel="noopener">Открыть Telegram</a>
-        <a class="btn btn--ghost" id="btnSendMax" href="#" target="_blank" rel="noopener">Открыть MAX</a>
-        <button type="button" class="btn btn--ghost" id="btnBack">Изменить</button>
-      </div>
-      <p class="order__small" id="copyStatus" aria-live="polite"></p>
-    </div>
-  </div>
-</dialog>
 
 <script type="application/ld+json">
 {
@@ -372,7 +301,7 @@
   "telephone": "+79120000000",
   "priceRange": "₽₽",
   "currenciesAccepted": "RUB",
-  "sameAs": ["https://t.me/username", "https://max.ru/username"]
+  "sameAs": ["https://t.me/username", "https://www.avito.ru/"]
 }
 </script>
 
