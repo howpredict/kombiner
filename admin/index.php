@@ -13,10 +13,11 @@ declare(strict_types=1);
    Требует PHP 7.4+ и права на запись в папку сайта.
    ========================================================================== */
 
-$ROOT       = __DIR__;
-$DATA_FILE  = $ROOT . '/data.js';
+$SITE       = dirname(__DIR__);        // корень сайта (папка над admin/)
+$ROOT       = __DIR__;                 // папка админки
+$DATA_FILE  = $SITE . '/data.js';
 $CONFIG     = $ROOT . '/admin-config.php';
-$IMG_DIR    = $ROOT . '/images';
+$IMG_DIR    = $SITE . '/images';
 
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
@@ -224,7 +225,7 @@ if ($action !== '') {
             $in = read_json_body();
             $clean = clean_data(is_array($in['data'] ?? null) ? $in['data'] : []);
             if ($clean === null) { json_out(['ok' => false, 'error' => 'Некорректные данные'], 400); }
-            if (is_file($DATA_FILE)) { @copy($DATA_FILE, $ROOT . '/data-backup.js'); }
+            if (is_file($DATA_FILE)) { @copy($DATA_FILE, $SITE . '/data-backup.js'); }
             if (!write_data_file($DATA_FILE, $clean)) {
                 json_out(['ok' => false, 'error' => 'Не удалось записать data.js — проверьте права на папку'], 500);
             }
@@ -291,6 +292,7 @@ if (!$hasConfig) {
 header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
+header('X-Robots-Tag: noindex, nofollow');
 ?>
 <!doctype html>
 <html lang="ru">
@@ -390,7 +392,7 @@ header('X-Frame-Options: SAMEORIGIN');
       <span class="mark">66</span>
       <span class="brand__t">Фермерский рынок.66<br>Управление сайтом</span>
     </div>
-    <a href="index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+    <a href="../" target="_blank" rel="noopener">Открыть сайт ↗</a>
   </div>
 </header>
 
@@ -415,7 +417,7 @@ header('X-Frame-Options: SAMEORIGIN');
     if (a.length < 6) { err.textContent = 'Пароль слишком короткий — минимум 6 знаков.'; return; }
     if (a !== b) { err.textContent = 'Пароли не совпадают.'; return; }
     btn.disabled = true;
-    fetch('admin.php?action=setup', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: a }) })
+    fetch('index.php?action=setup', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: a }) })
       .then(function(r){ return r.json(); })
       .then(function(j){ if (j.ok) { location.reload(); } else { err.textContent = j.error || 'Ошибка'; btn.disabled = false; } })
       .catch(function(){ err.textContent = 'Нет связи с сервером'; btn.disabled = false; });
@@ -441,7 +443,7 @@ header('X-Frame-Options: SAMEORIGIN');
   function login(){
     err.textContent = '';
     btn.disabled = true;
-    fetch('admin.php?action=login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: pw.value }) })
+    fetch('index.php?action=login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: pw.value }) })
       .then(function(r){ return r.json(); })
       .then(function(j){ if (j.ok) { location.reload(); } else { err.textContent = j.error || 'Ошибка'; btn.disabled = false; pw.select(); } })
       .catch(function(){ err.textContent = 'Нет связи с сервером'; btn.disabled = false; });
@@ -605,11 +607,11 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
     img.onerror = function () {
       img.onerror = function () {
         img.onerror = null;
-        img.src = 'images/ph-default.svg';
+        img.src = '../images/ph-default.svg';
       };
-      img.src = 'images/ph-' + p.id + '.svg';
+      img.src = '../images/ph-' + p.id + '.svg';
     };
-    img.src = 'images/' + encodeURIComponent(p.id) + '.jpg' + (p.v ? '?v=' + p.v : '?t=' + Date.now());
+    img.src = '../images/' + encodeURIComponent(p.id) + '.jpg' + (p.v ? '?v=' + p.v : '?t=' + Date.now());
   }
 
   function handleFile(p, file, img) {
@@ -770,7 +772,7 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
   function uploadNext(ids, i, done) {
     if (i >= ids.length) return Promise.resolve(done);
     var id = ids[i];
-    return fetch('admin.php?action=upload', {
+    return fetch('index.php?action=upload', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': CSRF },
       body: JSON.stringify({ id: id, image: pending[id] })
@@ -788,7 +790,7 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
     el('btnSave').disabled = true;
     status('Сохраняем…');
 
-    fetch('admin.php?action=save', {
+    fetch('index.php?action=save', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': CSRF },
       body: JSON.stringify({ data: state })
@@ -823,7 +825,7 @@ window.__CSRF__ = <?= json_encode($csrf) ?>;
   });
 
   el('btnLogout').addEventListener('click', function () {
-    fetch('admin.php?action=logout', { method: 'POST' }).then(function () { location.reload(); });
+    fetch('index.php?action=logout', { method: 'POST' }).then(function () { location.reload(); });
   });
 
   window.addEventListener('beforeunload', function (e) {

@@ -2,7 +2,7 @@
  * Сквозной тест PHP-админки: первый запуск → вход → правка → сохранение →
  * загрузка фото → добавление карточки → выход/вход.
  *
- *   node tools/php-admin-test.mjs <url-admin.php>
+ *   node tools/php-admin-test.mjs <url-admin>
  */
 
 const [, , url] = process.argv;
@@ -133,7 +133,7 @@ async function main() {
   await evalJs("document.getElementById('btnLogout').click()");
   await sleep(1000);
   out.badLogin = await evalJs(`(async () => {
-    const r = await fetch('admin.php?action=login', {
+    const r = await fetch('index.php?action=login', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: 'wrongpassword' })
     });
