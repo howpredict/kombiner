@@ -120,7 +120,7 @@ def front():
     d.line([px(95), px(276), px(392), px(276)], fill=(198, 160, 106, 125), width=max(1, px(0.2)))
 
     f_sub = font(SEGOE_SB, 20)
-    track(d, (97, 298), "МЯСО С ФЕРМЫ · ЕКАТЕРИНБУРГ", f_sub, BRASS, 3.4)
+    track(d, (97, 298), "МЯСНЫЕ ДЕЛИКАТЕСЫ · ЕКАТЕРИНБУРГ", f_sub, BRASS, 3.4)
 
     txt(d, (95, 496), "более 30 лет на рынке", font(GEORGIA_I, 26), MUTED)
 
