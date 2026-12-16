@@ -25,6 +25,7 @@ PRODUCTS = [
     ("ptica", "04", "#382c1d", "#1a1612"),
     ("polufabrikaty", "05", "#352a19", "#191512"),
     ("kolbasy", "06", "#30231c", "#181312"),
+    ("default", "—", "#332b22", "#1a1613"),
 ]
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">

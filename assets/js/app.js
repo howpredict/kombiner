@@ -122,7 +122,7 @@
         '<div class="card__media" data-open>' + badge +
           '<img class="card__img" src="images/' + esc(photo) + '.jpg" alt="' + esc(p.name) + '"' +
           ' loading="lazy" decoding="async" width="1200" height="900"' +
-          ' onerror="this.onerror=null;this.src=\'images/ph-' + esc(photo) + '.svg\'">' +
+          ' onerror="this.onerror=function(){this.onerror=null;this.src=\'images/ph-default.svg\'};this.src=\'images/ph-' + esc(photo) + '.svg\'">' +
         '</div>' +
         '<div class="card__body">' +
           '<h3 class="card__name">' + esc(p.name) + '</h3>' +
