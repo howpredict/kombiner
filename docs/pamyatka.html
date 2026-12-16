@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Памятка: как управлять сайтом — Фермерский рынок.66</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:#1a1614;background:#fff;
+    font-family:'Segoe UI',Arial,sans-serif;font-size:13.2px;line-height:1.55;
+  }
+  .head{display:flex;align-items:center;gap:14px;border-bottom:1px solid #c6a06a;padding-bottom:14px;margin-bottom:22px}
+  .mark{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid #b08a4f;color:#8a6a33;
+    font-family:Georgia,serif;font-size:19px;line-height:1}
+  .head__t{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7a6a55;line-height:1.5}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+  .lead{color:#5d5145;font-size:14px;max-width:64ch;margin:0 0 20px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:19px;margin:24px 0 8px;line-height:1.2;break-after:avoid}
+  h2 .n{color:#b08a4f;font-size:15px;letter-spacing:.08em;margin-right:10px}
+  p{margin:6px 0}
+  .block{break-inside:auto}
+  ol,ul{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12.6px}
+  th,td{border:1px solid #ded3c0;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f4ecdf;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b5a44}
+  code{background:#f4ecdf;border:1px solid #e3d7c2;border-radius:2px;padding:0 4px;font-size:12px;color:#6b4a20}
+  .note{border-left:2px solid #c6a06a;background:#faf6ee;padding:9px 13px;margin:12px 0;font-size:12.6px;color:#4f4438;break-inside:avoid}
+  .note b{color:#1a1614}
+  .footer{margin-top:26px;border-top:1px solid #ded3c0;padding-top:10px;font-size:11px;color:#8b7f6e;letter-spacing:.02em}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 8px 34px;font-size:13px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;display:grid;
+    place-items:center;border:1px solid #c6a06a;color:#8a6a33;font-family:Georgia,serif;font-size:11px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .skip{color:#8b7f6e;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <span class="mark">66</span>
+  <span class="head__t">Фермерский рынок.66<br>Екатеринбург · более 30 лет на рынке</span>
+</div>
+
+<h1>Памятка: как управлять сайтом</h1>
+<p class="lead">
+  Сайт статический: страницы не собираются на сервере, поэтому правки применяются сразу после
+  замены файла. Менять цены, контакты, описания и фотографии можно без программиста —
+  вот два коротких сценария.
+</p>
+
+<div class="block">
+  <h2><span class="n">01</span>Что лежит на хостинге</h2>
+  <table>
+    <tr><th>Файл / папка</th><th>Что это</th><th>Можно ли трогать</th></tr>
+    <tr><td><code>index.html</code></td><td>Главная страница</td><td>Нет — это вёрстка</td></tr>
+    <tr><td><code>data.js</code></td><td>Цены, контакты, описания, наличие</td><td><b>Да</b> — основной файл правок</td></tr>
+    <tr><td><code>admin.html</code></td><td>Страница управления сайтом</td><td>Да, но никому не показывайте</td></tr>
+    <tr><td><code>images/</code></td><td>Фотографии продукции и картинки</td><td>Да — заменяйте файлы с теми же именами</td></tr>
+    <tr><td><code>assets/</code></td><td>Стили и скрипты</td><td>Нет</td></tr>
+    <tr><td><code>vizitki/</code></td><td>Макеты визиток для типографии</td><td>Просто хранится</td></tr>
+  </table>
+  <p class="skip">На хостинге всё лежит в папке <code>public_html</code>.</p>
+</div>
+
+<div class="block">
+  <h2><span class="n">02</span>Поменять цены, контакты, описания</h2>
+  <ol class="steps">
+    <li>Откройте в браузере страницу управления: <code>https://ваш-сайт.ru/admin.html</code>.</li>
+    <li>Измените цифры и тексты. Цена — просто число, без пробелов и знака ₽: <code>790</code>.</li>
+    <li>Нажмите <b>«Скачать data.js»</b> — файл сохранится в «Загрузки».</li>
+    <li>Timeweb → <b>Файловый менеджер</b> → папка <code>public_html</code> → «Загрузить» → выберите скачанный <code>data.js</code> → согласитесь заменить старый.</li>
+    <li>Обновите сайт в браузере: <b>Ctrl + F5</b> (или ⌘ + F5 на Mac).</li>
+  </ol>
+  <div class="note">
+    <b>Совет:</b> перед заменой сохраните старый файл под именем <code>data-backup.js</code> —
+    тогда всегда можно вернуться назад. Страницу <code>admin.html</code> не публикуйте в соцсетях
+    и не давайте ссылку посторонним.
+  </div>
+</div>
+
+<div class="block">
+  <h2><span class="n">03</span>Поменять фотографию товара</h2>
+  <ol>
+    <li>Имя картинки совпадает с полем <b>«Код товара»</b> на странице управления: например, <code>govyadina</code> → <code>govyadina.jpg</code>.</li>
+    <li>Формат: JPG, горизонтальное, <b>1200 × 900</b> пикселей, вес до 300 КБ.</li>
+    <li>Загрузите файл в папку <code>images</code> через тот же файловый менеджер, согласитесь заменить.</li>
+    <li>Обновите сайт с <b>Ctrl + F5</b>. Пока фото нет — показывается аккуратная заглушка.</li>
+  </ol>
+</div>
+
+<div class="block">
+  <h2><span class="n">04</span>Добавить или удалить товар</h2>
+  <ul>
+    <li>Кнопка <b>«+ Добавить товар»</b> на странице управления → заполните поля → скачайте <code>data.js</code> → загрузите на хостинг.</li>
+    <li><b>«Удалить»</b> — то же самое: удалили, скачали, загрузили.</li>
+    <li><b>Код товара</b> — латиницей, без пробелов; по нему подставляется фотография.</li>
+    <li>Цена <b>«Опт»</b> действует от веса, указанного в блоке «Опт» (по умолчанию 10 кг).</li>
+  </ul>
+</div>
+
+<div class="block">
+  <h2><span class="n">05</span>Плашка «демо-данные»</h2>
+  <p>
+    Сверху сайта висит латунная полоса «Демо-режим». Это напоминание, что цены и контакты пока
+    примерные. Когда всё заполнено настоящими данными — снимите галочку
+    <b>«Показывать плашку "демо-данные"»</b> на странице управления и загрузите новый <code>data.js</code>.
+    Плашка исчезнет.
+  </p>
+</div>
+
+<div class="block">
+  <h2><span class="n">06</span>Если что-то пошло не так</h2>
+  <ul>
+    <li>Верните прежний <code>data.js</code> (из вашей копии <code>data-backup.js</code>) через файловый менеджер.</li>
+    <li>Если страница «поехала» — почти наверняка в <code>data.js</code> пропущена запятая или кавычка. Проще скачать файл заново со страницы управления.</li>
+    <li>Не редактируйте <code>index.html</code> и папку <code>assets</code> — там вёрстка. Для любых изменений дизайна обращайтесь к разработчику.</li>
+  </ul>
+</div>
+
+<div class="block">
+  <h2><span class="n">07</span>Визитки</h2>
+  <p>
+    В папке <code>vizitki</code> лежит готовый файл для типографии:
+    <code>vizitka-90x50-pechat.pdf</code> (90 × 50 мм, CMYK, 300 dpi, вылеты 2 мм).
+    Просите матовую ламинацию и составной чёрный. Картинка-превью — <code>vizitka-prevyu.jpg</code>.
+  </p>
+</div>
+
+<div class="footer">
+  Памятка для «Фермерский рынок.66» · сайт статический, без базы данных и CMS ·
+  вопросы по доработкам — к разработчику сайта.
+</div>
+
+</body>
+</html>
+

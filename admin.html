@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Управление сайтом — Фермерский рынок.66</title>
+<style>
+  :root{
+    --coal:#141110; --coal-1:#1a1614; --coal-2:#211c18;
+    --bone:#ece5d9; --bone-55:rgba(236,229,217,.62); --bone-38:rgba(236,229,217,.44);
+    --brass:#c6a06a; --brass-2:#e3c9a0; --brass-dim:rgba(198,160,106,.5);
+    --line:rgba(236,229,217,.13); --line-soft:rgba(236,229,217,.07);
+    --serif:Georgia,'PT Serif','Times New Roman',serif;
+    --sans:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    --radius:2px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--coal);color:var(--bone);font-family:var(--sans);font-size:15px;line-height:1.6}
+  a{color:var(--brass);text-decoration:none}
+  a:hover{color:var(--brass-2)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  header.top{padding:26px 0;border-bottom:1px solid var(--line-soft)}
+  .top__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--bone)}
+  .mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--brass-dim);
+    color:var(--brass);font-family:var(--serif);font-size:16px}
+  .brand__t{font-size:11px;letter-spacing:.15em;text-transform:uppercase;line-height:1.35;color:var(--bone-55)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:34px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--bone-55);font-size:14px;max-width:70ch;margin:0 0 26px}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--brass);font-weight:600;margin:34px 0 14px}
+  .eyebrow::before{content:'';width:22px;height:1px;background:currentColor;opacity:.6}
+  .card{background:var(--coal-1);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .grid--3{grid-template-columns:repeat(3,1fr)}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field > span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-38)}
+  input[type=text],input[type=tel],input[type=url],input[type=number],textarea,select{
+    width:100%;padding:11px 12px;font:inherit;font-size:14.5px;color:var(--bone);
+    background:var(--coal-2);border:1px solid var(--line);border-radius:2px;transition:border-color .2s
+  }
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brass)}
+  textarea{resize:vertical;min-height:60px}
+  .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--bone-55);cursor:pointer}
+  .check input{accent-color:var(--brass);width:16px;height:16px}
+  .prod__head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .prod__title{font-family:var(--serif);font-size:18px;margin:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:1px solid transparent;
+    border-radius:2px;background:var(--brass);color:#171310;font-size:11px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+  .btn:hover{background:var(--brass-2)}
+  .btn--ghost{background:transparent;color:var(--bone);border-color:rgba(236,229,217,.28)}
+  .btn--ghost:hover{color:var(--brass-2);border-color:var(--brass)}
+  .btn--sm{padding:9px 14px;font-size:10px}
+  .btn--danger{background:transparent;color:#e08a7a;border-color:rgba(224,138,122,.35)}
+  .btn--danger:hover{background:rgba(224,138,122,.1);color:#f0a898}
+  .actions{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    padding:16px 0;margin-top:20px;background:linear-gradient(to top,var(--coal) 70%,rgba(20,17,16,0));}
+  .status{font-size:12.5px;color:var(--brass-2)}
+  .hint{font-size:12.5px;color:var(--bone-38);margin:10px 0 0}
+  .steps{counter-reset:s;padding:0;list-style:none;margin:12px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 12px 40px;font-size:13.5px;color:var(--bone-55);line-height:1.55}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;display:grid;place-items:center;
+    border:1px solid var(--brass-dim);color:var(--brass);font-family:var(--serif);font-size:12px}
+  .steps li b{color:var(--bone)}
+  code{background:rgba(0,0,0,.28);padding:1px 5px;border-radius:2px;font-size:12.5px;color:var(--brass-2)}
+  .note{border-left:2px solid var(--brass);padding:2px 0 2px 16px;color:var(--bone-55);font-size:13.5px;margin:18px 0}
+  footer{padding:26px 0 40px;font-size:11.5px;color:var(--bone-38);letter-spacing:.02em}
+  #resultText{font-family:ui-monospace,Consolas,monospace;font-size:12px;min-height:220px;white-space:pre;overflow:auto}
+  @media (max-width:640px){.grid,.grid--3{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <div class="brand">
+      <span class="mark">66</span>
+      <span class="brand__t">Фермерский рынок.66<br>Управление сайтом</span>
+    </div>
+    <a href="index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Управление сайтом</h1>
+  <p class="sub">
+    Здесь меняются цены, контакты и описания. Страница не видна посетителям.
+    Изменили — нажмите «Скачать data.js» и положите этот файл на хостинг вместо старого.
+  </p>
+
+  <p class="eyebrow">Как это работает</p>
+  <div class="card">
+    <ol class="steps">
+      <li>Поменяйте цифры и тексты ниже.</li>
+      <li>Нажмите <b>«Скачать data.js»</b> — браузер сохранит новый файл.</li>
+      <li>Зайдите на хостинг: Timeweb → <b>Файловый менеджер</b> → папка <code>public_html</code>.</li>
+      <li>Загрузите новый <code>data.js</code> поверх старого (согласитесь на замену).</li>
+      <li>Обновите сайт в браузере (<b>Ctrl + F5</b>) — цены поменялись.</li>
+    </ol>
+    <p class="hint">Товары и фото не удаляются. Чтобы поменять фото — загрузите картинку в папку <code>images</code> с тем же именем, что в поле «Код товара».</p>
+  </div>
+
+  <p class="eyebrow">Контакты</p>
+  <div class="card">
+    <div class="grid">
+      <label class="field"><span>Телефон (как показывать)</span><input id="c_phone" type="text"></label>
+      <label class="field"><span>Телефон (для звонка, только цифры и +)</span><input id="c_phoneHref" type="tel"></label>
+      <label class="field"><span>Telegram — ссылка</span><input id="c_telegram" type="text"></label>
+      <label class="field"><span>Telegram — как показывать</span><input id="c_telegramName" type="text"></label>
+      <label class="field"><span>MAX — ссылка</span><input id="c_max" type="text"></label>
+      <label class="field"><span>MAX — как показывать</span><input id="c_maxName" type="text"></label>
+      <label class="field"><span>Часы работы</span><input id="c_hours" type="text"></label>
+      <label class="field"><span>Строка про адрес</span><input id="c_addressNote" type="text"></label>
+      <label class="field"><span>WhatsApp (можно пусто)</span><input id="c_whatsapp" type="text"></label>
+      <label class="field"><span>E-mail (можно пусто)</span><input id="c_email" type="text"></label>
+    </div>
+  </div>
+
+  <p class="eyebrow">Опт</p>
+  <div class="card">
+    <div class="grid">
+      <label class="field"><span>Минимальный вес опта, кг</span><input id="w_minWeight" type="number" min="1" step="1"></label>
+      <label class="field"><span>Пояснение про опт</span><input id="w_note" type="text"></label>
+    </div>
+  </div>
+
+  <p class="eyebrow">Продукция</p>
+  <div id="products"></div>
+
+  <div class="row" style="margin-bottom:10px">
+    <button class="btn btn--ghost" type="button" id="btnAdd">+ Добавить товар</button>
+  </div>
+
+  <p class="eyebrow">Вид сайта</p>
+  <div class="card">
+    <label class="check"><input type="checkbox" id="demoMode"> Показывать сверху плашку «демо-данные» (снимите, когда всё заполнено)</label>
+  </div>
+
+  <p class="eyebrow">Готово</p>
+  <div class="card">
+    <div class="row">
+      <button class="btn" type="button" id="btnDownload">Скачать data.js</button>
+      <button class="btn btn--ghost" type="button" id="btnPreview">Показать текст файла</button>
+      <span class="status" id="status"></span>
+    </div>
+    <textarea id="resultText" hidden spellcheck="false"></textarea>
+    <p class="note">Если что-то сломалось после замены — просто верните старый <code>data.js</code> (например, из файла <code>data-backup.js</code> в этой же папке).</p>
+  </div>
+
+  <footer>
+    Страница управления не индексируется поисковиками. Не давайте ссылку на неё посторонним.
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SITE || {};
+  var CONTACT_KEYS = ['phone','phoneHref','telegram','telegramName','max','maxName','hours','addressNote','whatsapp','email'];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function el(id) { return document.getElementById(id); }
+  function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+
+  var state = {
+    demoMode: S.demoMode !== false,
+    brand: clone(S.brand || {}),
+    contacts: clone(S.contacts || {}),
+    wholesale: clone(S.wholesale || { minWeight: 10, note: '' }),
+    products: clone(S.products || [])
+  };
+
+  /* ---- контакты / опт ---- */
+  CONTACT_KEYS.forEach(function (k) {
+    var input = el('c_' + k);
+    if (!input) return;
+    input.value = state.contacts[k] == null ? '' : state.contacts[k];
+    input.addEventListener('input', function () { state.contacts[k] = input.value; });
+  });
+  if (el('w_minWeight')) {
+    el('w_minWeight').value = state.wholesale.minWeight == null ? 10 : state.wholesale.minWeight;
+    el('w_minWeight').addEventListener('input', function () { state.wholesale.minWeight = num(el('w_minWeight').value) || 10; });
+  }
+  if (el('w_note')) {
+    el('w_note').value = state.wholesale.note || '';
+    el('w_note').addEventListener('input', function () { state.wholesale.note = el('w_note').value; });
+  }
+  if (el('demoMode')) {
+    el('demoMode').checked = state.demoMode;
+    el('demoMode').addEventListener('change', function () { state.demoMode = el('demoMode').checked; });
+  }
+
+  /* ---- продукция ---- */
+  var wrap = el('products');
+
+  function field(label, input) {
+    var l = document.createElement('label');
+    l.className = 'field';
+    var s = document.createElement('span');
+    s.textContent = label;
+    l.appendChild(s);
+    l.appendChild(input);
+    return l;
+  }
+
+  function textInput(value, onInput, type) {
+    var i = document.createElement('input');
+    i.type = type || 'text';
+    i.value = value == null ? '' : value;
+    i.addEventListener('input', function () { onInput(i.value); });
+    return i;
+  }
+
+  function renderProducts() {
+    wrap.innerHTML = '';
+    state.products.forEach(function (p, idx) {
+      var card = document.createElement('div');
+      card.className = 'card';
+
+      var head = document.createElement('div');
+      head.className = 'prod__head';
+      var title = document.createElement('h2');
+      title.className = 'prod__title';
+      title.textContent = (idx + 1) + '. ' + (p.name || 'Товар');
+      var del = document.createElement('button');
+      del.className = 'btn btn--danger btn--sm';
+      del.type = 'button';
+      del.textContent = 'Удалить';
+      del.addEventListener('click', function () {
+        if (!confirm('Удалить «' + (p.name || 'товар') + '» с сайта?')) return;
+        state.products.splice(idx, 1);
+        renderProducts();
+      });
+      head.appendChild(title);
+      head.appendChild(del);
+      card.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+
+      grid.appendChild(field('Название', textInput(p.name, function (v) { p.name = v; title.textContent = (idx + 1) + '. ' + (v || 'Товар'); })));
+      grid.appendChild(field('Код товара (id, латиницей)', textInput(p.id, function (v) { p.id = v; }, 'text')));
+      grid.appendChild(field('Короткая строка', textInput(p.short, function (v) { p.short = v; })));
+      grid.appendChild(field('Единица (кг / шт)', textInput(p.unit, function (v) { p.unit = v; })));
+
+      var desc = document.createElement('textarea');
+      desc.value = p.desc || '';
+      desc.addEventListener('input', function () { p.desc = desc.value; });
+      var descField = field('Описание', desc);
+      descField.style.gridColumn = '1 / -1';
+      grid.appendChild(descField);
+
+      grid.appendChild(field('Цена розница, ₽', textInput(p.retail, function (v) { p.retail = num(v); }, 'number')));
+      grid.appendChild(field('Цена опт, ₽', textInput(p.opt, function (v) { p.opt = num(v); }, 'number')));
+      grid.appendChild(field('Плашка (Хит / Новинка / пусто)', textInput(p.badge, function (v) { p.badge = v; })));
+      grid.appendChild(field('Есть в наличии? (да/нет)', textInput(p.available === false ? 'нет' : 'да', function (v) {
+        p.available = !/нет|no|0/i.test(v.trim());
+      })));
+
+      card.appendChild(grid);
+      wrap.appendChild(card);
+    });
+  }
+
+  el('btnAdd').addEventListener('click', function () {
+    state.products.push({
+      id: 'novyy-tovar-' + (state.products.length + 1),
+      name: 'Новый товар',
+      short: '',
+      desc: '',
+      unit: 'кг',
+      retail: null,
+      opt: null,
+      badge: '',
+      available: true
+    });
+    renderProducts();
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+
+  renderProducts();
+
+  /* ---- сборка файла ---- */
+  function buildData() {
+    return {
+      demoMode: state.demoMode,
+      brand: state.brand,
+      contacts: state.contacts,
+      wholesale: state.wholesale,
+      products: state.products
+    };
+  }
+
+  function fileText() {
+    return '/* Файл сформирован страницей управления сайтом. ' +
+      'Правки данных можно делать и здесь, и вручную. */\n' +
+      'window.SITE = ' + JSON.stringify(buildData(), null, 2) + ';\n';
+  }
+
+  el('btnPreview').addEventListener('click', function () {
+    var ta = el('resultText');
+    ta.hidden = false;
+    ta.value = fileText();
+    el('status').textContent = 'Текст готов — ниже.';
+  });
+
+  el('btnDownload').addEventListener('click', function () {
+    var blob = new Blob([fileText()], { type: 'text/javascript;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'data.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    el('status').textContent = 'Файл data.js скачан. Загрузите его на хостинг в public_html.';
+  });
+})();
+</script>
+</body>
+</html>
