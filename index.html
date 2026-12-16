@@ -312,7 +312,10 @@
 }
 </script>
 
-<script src="data.js"></script>
+<!-- data.js подключаем с меткой времени: сервер кеширует .js на год, а цены и фото должны быть всегда свежими -->
+<script>
+document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
+</script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
