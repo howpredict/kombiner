@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как разместить сайт на Timeweb — Фермерский рынок.66</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  *{box-sizing:border-box}
+  body{margin:0;color:#1a1614;background:#fff;font-family:'Segoe UI',Arial,sans-serif;
+    font-size:13.2px;line-height:1.55}
+  .head{display:flex;align-items:center;gap:14px;border-bottom:1px solid #c6a06a;
+    padding-bottom:14px;margin-bottom:20px}
+  .mark{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid #b08a4f;
+    color:#8a6a33;font-family:Georgia,serif;font-size:19px;line-height:1}
+  .head__t{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7a6a55;line-height:1.5}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:29px;line-height:1.1;margin:0 0 10px;
+    letter-spacing:-.01em}
+  .lead{color:#5d5145;font-size:14px;max-width:66ch;margin:0 0 18px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:19px;margin:22px 0 8px;line-height:1.2;
+    break-after:avoid}
+  h2 .n{color:#b08a4f;font-size:15px;letter-spacing:.08em;margin-right:10px}
+  p{margin:6px 0}
+  .block{break-inside:auto}
+  ol,ul{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f4ecdf;border:1px solid #e3d7c2;border-radius:2px;padding:0 4px;
+    font-size:12px;color:#6b4a20}
+  pre{background:#f4ecdf;border:1px solid #e3d7c2;border-radius:3px;padding:8px 11px;margin:8px 0;
+    font:12px/1.5 Consolas,monospace;color:#4f4438;white-space:pre-wrap}
+  .note{border-left:2px solid #c6a06a;background:#faf6ee;padding:9px 13px;margin:12px 0;
+    font-size:12.6px;color:#4f4438;break-inside:avoid}
+  .note b{color:#1a1614}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 8px 34px;font-size:13px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;
+    display:grid;place-items:center;border:1px solid #c6a06a;color:#8a6a33;
+    font-family:Georgia,serif;font-size:11px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:8px 0}
+  .small{font-size:12px;color:#8b7f6e}
+  .footer{margin-top:24px;border-top:1px solid #ded3c0;padding-top:10px;font-size:11px;
+    color:#8b7f6e;letter-spacing:.02em}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <span class="mark">66</span>
+  <span class="head__t">Фермерский рынок.66<br>Екатеринбург · более 30 лет на рынке</span>
+</div>
+
+<h1>Как разместить сайт на Timeweb</h1>
+<p class="lead">
+  Вам передали один архив <b>kombiner-peredacha.zip</b>. Внутри — уже готовый сайт:
+  страницы, стили, картинки, визитки и страница управления. Ничего собирать не нужно.
+</p>
+
+<div class="block">
+  <h2><span class="n">01</span>Загрузить файлы</h2>
+  <ol class="steps">
+    <li>Войдите в личный кабинет Timeweb и откройте панель хостинга.</li>
+    <li>Откройте <b>Файловый менеджер</b> и перейдите в папку <code>public_html</code>.</li>
+    <li>Загрузите туда архив <code>kombiner-peredacha.zip</code> (перетащите мышкой или кнопка «Загрузить»).</li>
+    <li>Выделите архив → меню «…» → <b>Распаковать</b>.</li>
+    <li>Удалите архив: он больше не нужен.</li>
+    <li>Проверьте: файл <code>index.html</code> должен лежать <b>прямо в public_html</b>,
+        а рядом — папка <code>admin</code>. Если после распаковки появилась лишняя папка —
+        перенесите содержимое на уровень выше.</li>
+  </ol>
+</div>
+
+<div class="block">
+  <h2><span class="n">02</span>Привязать домен</h2>
+  <div class="two">
+    <div>
+      <p><b>Домен куплен в Timeweb.</b></p>
+      <p>Панель → «Сайты» → «Мои сайты» → <b>«Привязать домен»</b> → выберите домен.</p>
+    </div>
+    <div>
+      <p><b>Домен у другого регистратора.</b></p>
+      <p>В панели регистратора смените NS на:</p>
+      <pre>ns1.timeweb.ru
+ns2.timeweb.ru
+ns3.timeweb.org
+ns4.timeweb.org</pre>
+    </div>
+  </div>
+  <p class="small">Либо пропишите A-записи на IP хостинга (адрес виден в панели Timeweb). Обновление DNS занимает до 24 часов.</p>
+</div>
+
+<div class="block">
+  <h2><span class="n">03</span>Включить HTTPS</h2>
+  <ul>
+    <li>Панель → <b>«Домены и SSL» → «SSL-сертификаты» → «Заказать» → Let's Encrypt</b> (бесплатно).</li>
+    <li>После выпуска включите <b>редирект с http на https</b>.</li>
+    <li>Проверьте, что сайт открывается по адресу <code>https://ваш-домен.ru</code>.</li>
+  </ul>
+</div>
+
+<div class="block">
+  <h2><span class="n">04</span>Первый вход в админку</h2>
+  <ol class="steps">
+    <li>Откройте <code>https://ваш-домен.ru/admin/</code>.</li>
+    <li>При первом запуске страница попросит <b>задать пароль</b> — минимум 8 знаков.
+        Запишите его, пароль больше нигде не хранится. Никому не сообщайте.</li>
+    <li>Поменяйте одну цену, нажмите <b>«Сохранить на сайт»</b>, проверьте сайт (Ctrl + F5).</li>
+    <li>Снимите галочку «демо-данные», когда заполните настоящие цены и контакты.</li>
+  </ol>
+  <div class="note">
+    <b>Важно:</b> задайте пароль <b>сразу</b> после загрузки файлов — до того, как ссылка на
+    сайт уйдёт другим людям. Пока пароль не задан, страницу может открыть любой, кто угадает адрес.
+  </div>
+</div>
+
+<div class="block">
+  <h2><span class="n">05</span>Если что-то не так</h2>
+  <ul>
+    <li><b>Сайт не открывается</b> — проверьте, что <code>index.html</code> лежит прямо в <code>public_html</code>, а не в подпапке.</li>
+    <li><b>Нет картинок и стилей</b> — рядом с <code>index.html</code> должны лежать папки <code>assets</code> и <code>images</code>.</li>
+    <li><b>Не сохраняется из админки</b> — напишите в поддержку Timeweb: нужно дать права на запись
+        файлу <code>data.js</code> и папке <code>images</code>.</li>
+    <li><b>Забыли пароль</b> — через файловый менеджер удалите файл <code>admin/admin-config.php</code>,
+        затем откройте <code>/admin/</code> и задайте новый.</li>
+  </ul>
+</div>
+
+<div class="block">
+  <h2><span class="n">06</span>Правила безопасности</h2>
+  <ul>
+    <li>Ссылку <code>/admin/</code> не давайте посторонним и не публикуйте в соцсетях.</li>
+    <li>Пароль — минимум 8 знаков, не из словаря; смените, если могли его «подсмотреть».</li>
+    <li>Не выключайте HTTPS.</li>
+    <li>Кнопка «Скачать data.js» на странице управления сохраняет резервную копию цен и контактов.</li>
+    <li>Автоматическая копия <code>data.js</code> создаётся перед каждым сохранением — <code>data-backup.js</code>.</li>
+  </ul>
+</div>
+
+<div class="footer">
+  Подробнее о том, как менять цены и фото — в файле «Pamyatka-upravlenie-sajtom.pdf».
+  Сайт статический: PHP на хостинге нужен только для страницы управления.
+</div>
+
+</body>
+</html>
