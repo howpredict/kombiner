@@ -119,10 +119,10 @@ def front():
 
     d.line([px(95), px(276), px(392), px(276)], fill=(198, 160, 106, 125), width=max(1, px(0.2)))
 
-    f_sub = font(SEGOE_SB, 16)
+    f_sub = font(SEGOE_SB, 20)
     track(d, (97, 298), "МЯСО С ФЕРМЫ · ЕКАТЕРИНБУРГ", f_sub, BRASS, 3.4)
 
-    txt(d, (95, 496), "более 30 лет на рынке", font(GEORGIA_I, 22), MUTED)
+    txt(d, (95, 496), "более 30 лет на рынке", font(GEORGIA_I, 26), MUTED)
 
     return img
 
@@ -133,34 +133,34 @@ def back():
     img = base()
     d = ImageDraw.Draw(img)
 
-    f_label = font(SEGOE_SB, 13)
-    f_phone = font(GEORGIA, 50)
-    f_val = font(GEORGIA, 27)
-    f_txt = font(SEGOE, 16)
+    f_label = font(SEGOE_SB, 20)
+    f_phone = font(GEORGIA, 54)
+    f_val = font(GEORGIA, 28)
+    f_txt = font(SEGOE, 23)
 
     x = 95
 
-    track(d, (x, 95), "ТЕЛЕФОН", f_label, BRASS, 4.4)
-    txt(d, (x - 2, 118), PHONE, f_phone, BONE)
+    track(d, (x, 92), "ТЕЛЕФОН", f_label, BRASS, 4.4)
+    txt(d, (x - 2, 124), PHONE, f_phone, BONE)
 
-    track(d, (x, 240), "ЗАЯВКИ", f_label, BRASS, 4.4)
-    txt(d, (x - 2, 264), "Ждём ваши заявки", font(GEORGIA, 26), BONE)
-    txt(d, (x - 2, 306), "в Telegram и на Авито", f_txt, MUTED)
+    track(d, (x, 244), "ЗАЯВКИ", f_label, BRASS, 4.4)
+    txt(d, (x - 2, 278), "Ждём ваши заявки", font(GEORGIA, 30), BONE)
+    txt(d, (x - 2, 326), "в Telegram и на Авито", f_txt, MUTED)
 
-    txt(d, (x - 2, 500), SITE, font(GEORGIA, 20), BRASS)
+    txt(d, (x - 2, 498), SITE, font(GEORGIA, 24), BRASS)
 
     d.line([px(588), px(95), px(588), px(543)],
            fill=(198, 160, 106, 75), width=max(1, px(0.2)))
 
     x2 = 626
-    track(d, (x2, 95), "ГОРОД", f_label, BRASS, 4.4)
-    txt(d, (x2 - 2, 117), CITY, font(GEORGIA, 22), BONE)
+    track(d, (x2, 92), "ГОРОД", f_label, BRASS, 4.4)
+    txt(d, (x2 - 2, 122), CITY, font(GEORGIA, 26), BONE)
 
-    track(d, (x2, 165), "ВРЕМЯ", f_label, BRASS, 4.4)
-    txt(d, (x2 - 2, 187), HOURS, f_txt, MUTED)
+    track(d, (x2, 176), "ВРЕМЯ", f_label, BRASS, 4.4)
+    txt(d, (x2 - 2, 206), HOURS, f_txt, MUTED)
 
-    track(d, (x2, 235), "РОЗНИЦА И ОПТ", f_label, BRASS, 4.4)
-    txt(d, (x2 - 2, 257), "опт — от 10 кг", f_txt, MUTED)
+    track(d, (x2, 256), "РОЗНИЦА И ОПТ", f_label, BRASS, 4.4)
+    txt(d, (x2 - 2, 286), "опт — от 10 кг", f_txt, MUTED)
 
     logo_mark(d, 918, 442, 78, 34)
 
